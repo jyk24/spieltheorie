@@ -100,6 +100,19 @@ GLOSSAR = [
         "link": "/raetsel/batna",
     },
     {
+        "id": "benford-gesetz",
+        "titel": "Benfords Gesetz",
+        "definition": (
+            "Empirisches Gesetz (Newcomb 1881, Benford 1938): In vielen realen Datensaetzen "
+            "(Bevoelkerungszahlen, Finanzdaten, physikalische Groessen) tritt die fuehrende Ziffer 1 "
+            "zu rund 30 % auf, die 9 nur zu rund 4,6 %. Formel: P(d) = log10(1 + 1/d). "
+            "Grundlage der forensischen Statistik - Steuerpruefer und Wirtschaftspruefer nutzen "
+            "Abweichungen von Benford zur Betrugserkennung."
+        ),
+        "kategorie": "Statistik",
+        "link": "/raetsel/benford-gesetz",
+    },
+    {
         "id": "bayes-theorem",
         "titel": "Bayes-Theorem",
         "definition": (
