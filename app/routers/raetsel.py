@@ -631,6 +631,11 @@ RAETSEL_META = [
     {"id":"planungsfehlschluss","name":"Der Planungsfehlschluss","icon":"📅","beschreibung":"Studenten schätzten, wie lange ihre Abschlussarbeit dauert. Selbst der 'pessimistischste Fall' lag drastisch daneben. Kahneman & Tversky (1979): Warum wir systematisch zu optimistisch planen.","typ":"Kognitions-Experiment","schwierigkeit":"Einsteiger","dauer":"3 min","kategorie":"Kognition"},
     {"id":"attributionsfehler","name":"Fundamentaler Attributionsfehler","icon":"🎭","beschreibung":"Versuchspersonen schrieben pro-Castro-Aufsätze – zufällig zugewiesen. Trotzdem schlossen Leser auf die wahre Meinung der Autoren. Lee Ross (1977): Wir sehen Persönlichkeit statt Situation.","typ":"Psychologie-Experiment","schwierigkeit":"Einsteiger","dauer":"3 min","kategorie":"Psychologie"},
     {"id":"schlaeger-ball","name":"Schläger und Ball","icon":"⚾","beschreibung":"Ein Schläger und ein Ball kosten zusammen 1,10 €. Der Schläger kostet 1 € mehr als der Ball. Wie viel kostet der Ball?","typ":"Kognitionstest","schwierigkeit":"Einsteiger","dauer":"1 min","kategorie":"Kognition"},
+    # ── Neue Rätsel 2026-11-30 ────────────────────────────────────────────────
+    {"id":"zwei-generaele","name":"Das Zwei-Generäle-Problem","icon":"⚔️","beschreibung":"Zwei Armeen in zwei Tälern, dazwischen die feindliche Stadt. Nur gemeinsam gewinnen sie – aber die Boten können abgefangen werden. Können sie sich je sicher einigen? Akyildiz & Gray (1975).","typ":"Spieltheorie-Paradox","schwierigkeit":"Mittel","dauer":"4 min","kategorie":"Spieltheorie"},
+    {"id":"decoy-effekt","name":"Der Decoy-Effekt","icon":"🎯","beschreibung":"The Economist bot 59$ (nur digital), 125$ (nur Print), 125$ (Print + digital). Die mittlere Option wählte niemand – trotzdem veränderte sie alles. Dan Ariely zeigte: Ein 'Köder' verschiebt unsere Wahl systematisch.","typ":"Verhaltensökonomie","schwierigkeit":"Einsteiger","dauer":"3 min","kategorie":"Kognition"},
+    {"id":"peak-end-regel","name":"Die Peak-End-Regel","icon":"🎢","beschreibung":"Zwei Koloskopien: eine kurz & schmerzhaft, eine länger mit mildem Ende. Welche wird schlimmer erinnert? Kahneman (1993) zeigte: Nicht die Dauer zählt – sondern Höhepunkt und Ende.","typ":"Erinnerungs-Experiment","schwierigkeit":"Einsteiger","dauer":"3 min","kategorie":"Psychologie"},
+    {"id":"dunbar-zahl","name":"Die Dunbar-Zahl","icon":"👥","beschreibung":"Robin Dunbar (1992) verglich Primaten-Gehirne mit Gruppengrößen. Daraus folgte eine erstaunlich konkrete Vorhersage für Menschen: ca. 150 stabile soziale Beziehungen. Woher kommt diese Grenze?","typ":"Evolutionspsychologie","schwierigkeit":"Einsteiger","dauer":"4 min","kategorie":"Psychologie"},
 ]
 
 
@@ -4063,6 +4068,75 @@ GENERIC_PUZZLES: dict = {
         "erklaerung": "<p>Ball = x. Schläger = x + 1,00 €. Zusammen: x + (x + 1,00) = 1,10 €.</p><p>→ 2x = 0,10 → x = <strong>0,05 €</strong></p><p>Die meisten Menschen nennen spontan 10 Cent. Das ist falsch: Wäre der Ball 10 Cent, würde der Schläger 1,10 € kosten – und zusammen käme man auf 1,20 €, nicht auf 1,10 €.</p>",
         "kontext": "<p><strong>Der Cognitive Reflection Test (CRT)</strong> - Shane Frederick, 2005</p><p>Diese Aufgabe ist eine von drei Fragen des bekanntesten Tests zur kognitiven Reflexionsfaehigkeit. Er misst, ob jemand die schnelle, impulsive Antwort uebernimmt - oder inne haelt und nachrechnet.</p><p>Daniel Kahneman beschreibt dieses Phaenomen in <em>Thinking, Fast and Slow</em> (2011) als Konflikt zwischen <strong>System 1</strong> (schnell, automatisch, intuitiv) und <strong>System 2</strong> (langsam, bewusst, analytisch). System 1 liefert blitzschnell '10 Cent' als plausible Antwort - und System 2 uebernimmt diese oft ungeprueft.</p><ul class=\"list-disc ml-4 mt-2 space-y-1 text-sm\"><li>Nur ~20% der Probanden in Fredericks Originalstudien gaben sofort die richtige Antwort</li><li>Studierende an MIT und Harvard lagen mehrheitlich falsch</li><li>Der CRT-Score korreliert mit Ergebnissen in Wahrscheinlichkeitsaufgaben und Wirtschaftsspielen</li><li>Wer sich mehr Zeit nimmt, liegt haeufiger richtig - unabhaengig von Intelligenz</li></ul>",
         "erkenntnis": "Die erste plausible Antwort ist nicht immer die richtige. Intuitionen sollten bei konkreten Rechenaufgaben kurz gegengeprüft werden – ein einziger Satz Algebra hätte gereicht.",
+    },
+    # ── Neue Rätsel 2026-11-30 ────────────────────────────────────────────────
+    "zwei-generaele": {
+        "id": "zwei-generaele", "name": "Das Zwei-Generäle-Problem", "icon": "⚔️",
+        "farbe": "rose", "kategorie": "Spieltheorie",
+        "schwierigkeit": "Mittel", "dauer": "4 min",
+        "setup": "Zwei Armeen stehen in zwei Tälern links und rechts einer feindlichen Stadt. Nur wenn <strong>beide gleichzeitig</strong> angreifen, gewinnen sie – greift nur einer an, verliert er. General A schickt einen Boten durch das feindliche Gebiet: „Angriff im Morgengrauen.“ Der Bote könnte abgefangen werden. General B antwortet: „Bestätigt.“ – aber auch diese Antwort kann verloren gehen. A weiß nicht, ob B seine Nachricht erhielt. Also schickt A eine Empfangsbestätigung. Aber kommt die an?",
+        "frage": "Können sich die Generäle durch beliebig viele Nachrichten jemals mit <em>völliger Sicherheit</em> einigen?",
+        "optionen": [
+            {"text": "Ja – mit genügend Bestätigungen wird die Unsicherheit beliebig klein", "hinweis": "Reicht 'beliebig klein' für Gewissheit?"},
+            {"text": "Ja – wenn die Boten nummeriert sind, lässt sich der letzte identifizieren", "hinweis": "Was passiert mit der letzten Bestätigung?"},
+            {"text": "Nein – ein Nachrichtenkanal mit Verlustrisiko erlaubt niemals vollständige Einigung", "hinweis": "Induktionsbeweis: egal wie viele Nachrichten, die letzte ist immer unbestätigt"},
+            {"text": "Nein – aber nur in Kriegssituationen, bei Zivilisten geht es", "hinweis": "Was ist am Kriegskontext mathematisch relevant?"},
+        ],
+        "loesung_text": "Nein – vollständige Einigung über einen unsicheren Kanal ist unmöglich",
+        "erklaerung": "<p>Der Beweis per Widerspruch: Angenommen es gäbe ein Protokoll mit minimal <em>n</em> Nachrichten, das Einigung garantiert. Die <em>n-te</em> Nachricht kann aber verloren gehen – ihr Absender weiß nie, ob sie ankam. Also kann er sich nicht auf sie verlassen. Dann würde das Protokoll auch mit <em>n−1</em> Nachrichten funktionieren – Widerspruch zur Minimalität. Jede zusätzliche Bestätigung schafft nur eine neue „letzte Nachricht“, deren Status offen bleibt.</p>",
+        "kontext": "<p>Das Zwei-Generäle-Problem (Jim Gray, 1978, nach einer Anekdote aus den 1960ern) ist ein fundamentales Unmöglichkeitsresultat der verteilten Systeme. Die praktische Konsequenz: <strong>Keine zwei Computer können über ein unzuverlässiges Netzwerk perfekt synchronisiert handeln.</strong></p><p>Deshalb nutzen echte Protokolle (TCP, Bankentransaktionen, Zwei-Phasen-Commit) Kompromisse: Timeouts, Idempotenz, „at-most-once“ oder „at-least-once“-Semantik. Das verwandte <em>Byzantine-Generals-Problem</em> (Lamport, 1982) erweitert das Setup um bösartige Boten und bildet die Grundlage moderner Blockchain-Konsensalgorithmen.</p>",
+        "erkenntnis": "Gemeinsames Wissen über unsichere Kanäle ist mathematisch unerreichbar. In jedem Team, in dem Nachrichten verloren gehen können, ist perfekte Koordination unmöglich – man braucht Toleranz für Unsicherheit, nicht mehr Bestätigungen.",
+    },
+    "decoy-effekt": {
+        "id": "decoy-effekt", "name": "Der Decoy-Effekt", "icon": "🎯",
+        "farbe": "amber", "kategorie": "Kognition",
+        "schwierigkeit": "Einsteiger", "dauer": "3 min",
+        "setup": "The Economist bot 2008 drei Abos an:<br>• <strong>Nur digital</strong>: 59 $<br>• <strong>Nur Print</strong>: 125 $<br>• <strong>Print + digital</strong>: 125 $<br><br>Dan Ariely testete dies mit 100 MIT-Studenten. Die mittlere Option („nur Print“) wählte keiner – trotzdem wurde sie nicht entfernt. Dann bot Ariely einer zweiten Gruppe nur die beiden Optionen an, die tatsächlich gewählt wurden (59 $ digital, 125 $ kombiniert).",
+        "frage": "Was passierte, als die unattraktive mittlere Option entfernt wurde?",
+        "optionen": [
+            {"text": "Nichts – die Wahl verteilte sich gleich wie vorher", "hinweis": "Wenn niemand die mittlere wählt, sollte ihre Abwesenheit egal sein"},
+            {"text": "Die Wahl der teuren Kombi-Option stieg von 16 % auf 84 %", "hinweis": "Umgekehrt"},
+            {"text": "Die Wahl der günstigen Digital-Option stieg von 16 % auf 68 %", "hinweis": "Der Köder zog die Wahl zum teuren Angebot"},
+            {"text": "Die Gesamtzahl der Abonnements halbierte sich", "hinweis": "Das war kein Mengeneffekt, sondern ein Verteilungseffekt"},
+        ],
+        "loesung_text": "Ohne Köder wählten 68 % die günstige Option – mit Köder nur 16 %",
+        "erklaerung": "<p>In Arielys Originalstudie (<em>Predictably Irrational</em>, 2008): <strong>Mit</strong> Köder wählten 84 % das teure Kombi-Abo (125 $). <strong>Ohne</strong> Köder kehrte sich das um – 68 % wählten das günstige Digital-Abo (59 $). Die unattraktive Option „nur Print für 125 $“ war ein <em>Dominanz-Köder</em>: Sie machte das 125 $-Kombi-Abo (Print + digital zum selben Preis) als „klar besser“ sichtbar – und verankerte die Entscheidung.</p>",
+        "kontext": "<p>Der Decoy-Effekt (auch <em>Asymmetric Dominance Effect</em>, Huber/Payne/Puto 1982) verletzt eine Grundannahme klassischer Entscheidungstheorie: die <strong>Irrelevanz irrelevanter Alternativen</strong>. Eine Option, die niemand wählt, sollte die Verteilung zwischen den anderen nicht verändern. Tut sie aber.</p><p>Angewandt in der Preisgestaltung: McDonald's „mittlere Pommes“ als Köder für die große; Immobilienmakler zeigen bewusst eine schlechte Wohnung als Vergleich; Software-SaaS-Pläne mit drei Tiers, von denen der mittlere der Köder ist. Auch Dating-Apps nutzen den Effekt – mit einem leicht schlechteren „ähnlichen“ Profil wirkt das Zielprofil attraktiver.</p>",
+        "erkenntnis": "Unsere Präferenzen sind nicht stabil – sie werden durch den Vergleichsrahmen geformt. Wer ein „schlechteres, aber vergleichbares“ Angebot präsentiert, kann unsere Wahl systematisch verschieben, ohne das eigentliche Produkt zu verändern.",
+    },
+    "peak-end-regel": {
+        "id": "peak-end-regel", "name": "Die Peak-End-Regel", "icon": "🎢",
+        "farbe": "pink", "kategorie": "Psychologie",
+        "schwierigkeit": "Einsteiger", "dauer": "3 min",
+        "setup": "Kahneman & Redelmeier (1993) begleiteten 154 Patienten bei einer Koloskopie – damals ohne Betäubung, teils sehr schmerzhaft. Alle 60 Sekunden gaben die Patienten ihr aktuelles Schmerzniveau an (0–10). Danach erinnerten sie den Gesamtschmerz.<br><br><strong>Patient A</strong>: 8 Minuten, Verlauf 7 → 8 → 8 → endet mit 8.<br><strong>Patient B</strong>: 24 Minuten, Verlauf 7 → 8 → 8 → 4 → 3 → <strong>1</strong> → endet mit 1.<br><br>Patient B hatte objektiv deutlich mehr Gesamtschmerz (dreimal so lange, gleich hohe Peaks).",
+        "frage": "Welcher Patient erinnerte die Prozedur als <em>weniger</em> schlimm – und wollte sie eher wiederholen?",
+        "optionen": [
+            {"text": "Patient A – kürzere Prozedur = weniger gesamter Schmerz", "hinweis": "Intuition aus Volumenlogik"},
+            {"text": "Patient B – das milde Ende prägte die Erinnerung", "hinweis": "Peak-End-Regel"},
+            {"text": "Beide gleich – der Peak-Schmerz war identisch", "hinweis": "Peak allein genügt nicht"},
+            {"text": "Patient A – kürzere Dauer wird positiver bewertet", "hinweis": "Umgekehrt: Dauer wird fast ignoriert"},
+        ],
+        "loesung_text": "Patient B erinnerte die Prozedur als weniger schlimm",
+        "erklaerung": "<p>Die Erinnerung an eine Erfahrung ist ungefähr der <strong>Mittelwert aus Peak (höchste Intensität) und Ende</strong> – unabhängig davon, wie lange die Erfahrung dauerte (<em>duration neglect</em>). Patient B hatte das gleiche Peak, aber ein viel milderes Ende – deshalb erinnerte er die ganze Koloskopie als weniger schmerzhaft. In der Folge waren diese Patienten sogar bereit, früher zur nächsten Untersuchung zu kommen.</p><p>Die klinische Konsequenz: Ärzte verlängern seitdem absichtlich den weniger schmerzhaften Teil am Ende – nicht, um den <em>erlebten</em> Schmerz zu reduzieren (der ist länger), sondern den <em>erinnerten</em>.</p>",
+        "kontext": "<p>Die Peak-End-Regel (Kahneman 1993, ausgearbeitet in <em>Thinking, Fast and Slow</em>, 2011) unterscheidet das <strong>erfahrende Selbst</strong> (was passiert gerade?) vom <strong>erinnernden Selbst</strong> (was ist davon geblieben?). Beide stimmen nicht überein – und das erinnernde Selbst trifft unsere Entscheidungen.</p><p>Praktisch heißt das: Ein Urlaub mit großartigem Höhepunkt und ruhigem Abschluss wird besser erinnert als zwei Wochen gleichmäßig schön. Ein Gespräch, das in einem Streit endet, überschreibt eine Stunde harmonischen Austauschs. UX-Design und Kundenservice nutzen das bewusst: Beschwerden werden mit kleinen Gesten (Gutschein, persönliches Wort) zum Ende hin aufgewertet.</p>",
+        "erkenntnis": "Wir erinnern nicht die Summe einer Erfahrung, sondern ihre Spitze und ihr Ende. Wer eine Begegnung, Präsentation oder Beziehung bewusst gestaltet, denkt rückwärts vom Abschluss – nicht vorwärts von der Länge.",
+    },
+    "dunbar-zahl": {
+        "id": "dunbar-zahl", "name": "Die Dunbar-Zahl", "icon": "👥",
+        "farbe": "cyan", "kategorie": "Psychologie",
+        "schwierigkeit": "Einsteiger", "dauer": "4 min",
+        "setup": "Der Anthropologe Robin Dunbar untersuchte 1992 Primaten und fand einen klaren Zusammenhang: Je größer der <strong>Neokortex</strong> (die äußere Hirnrinde) im Verhältnis zum Rest des Gehirns, desto größer die stabile Gruppengröße. Schimpansen leben in Gruppen von ~50, Paviane in ~45. Extrapoliert man den menschlichen Neokortex-Quotienten auf diese Kurve, fällt ein überraschend konkreter Wert heraus – die Grenze dessen, wie viele stabile Beziehungen ein Mensch pflegen kann.",
+        "frage": "Welche Zahl ergab Dunbars Modell für den Menschen?",
+        "optionen": [
+            {"text": "ca. 50 – wie bei größeren Primaten", "hinweis": "Menschliches Gehirn ist deutlich größer"},
+            {"text": "ca. 150 – die berühmte Dunbar-Zahl", "hinweis": "Entspricht auch Dorfgrößen, Militäreinheiten, Netzwerken"},
+            {"text": "ca. 500 – Facebook-Freunde sind realistisch", "hinweis": "Technische Reichweite ≠ kognitive Kapazität"},
+            {"text": "Keine feste Zahl – zu individuell", "hinweis": "Dunbars Hypothese war genau das Gegenteil"},
+        ],
+        "loesung_text": "Ca. 150 – mit einem 95-%-Bereich von 100–230",
+        "erklaerung": "<p>Dunbars Regressionsrechnung ergab exakt <strong>147,8</strong> – gerundet 150. Spannend ist, dass genau diese Zahl in unabhängigen historischen Datensätzen auftaucht:</p><ul class='list-disc ml-5 mt-2 space-y-1'><li>Neolithische Dörfer in Mesopotamien: ~150 Einwohner</li><li>Römische Armee-Centurien: 80–150 Soldaten</li><li>Hutterer-Gemeinschaften teilen sich bei ~150 auf</li><li>Gore-Tex-Firmenphilosophie: max. 150 Mitarbeiter pro Werk</li><li>Mittlere Weihnachtskartenliste in Industrieländern: 154</li></ul>",
+        "kontext": "<p>Dunbars Hypothese (<em>social brain hypothesis</em>): Komplexe soziale Beziehungen – wer ist mit wem verbündet, wer schuldet wem was, wer ist verärgert worüber – sind kognitiv teuer. Der Neokortex ist unsere „soziale Rechenmaschine“, und seine Größe setzt die Obergrenze.</p><p>Spätere Arbeiten verfeinerten das Modell zu konzentrischen Schichten: ~5 enge Vertraute, ~15 gute Freunde, ~50 Freunde, ~150 stabile Bekannte, ~500 lose Kontakte, ~1500 wiedererkannte Gesichter. Jede Schicht ist etwa dreimal so groß wie die vorige – ein Muster, das Dunbar bei allen untersuchten Spezies fand.</p><p>Soziale Netzwerke verändern die Zahl übrigens kaum: Studien an Facebook/Twitter zeigen, dass Nutzer mit 1000+ Kontakten regelmäßig trotzdem nur mit ~150 interagieren.</p>",
+        "erkenntnis": "Unser Gehirn setzt harte Grenzen, wie viele Menschen wir wirklich kennen können. Technik erweitert unsere Reichweite – aber nicht unsere Beziehungs-Kapazität. Wer das akzeptiert, kuratiert bewusster, mit wem er oder sie Zeit verbringt.",
     },
 }
 
