@@ -562,6 +562,7 @@ RAETSEL_META = [
     # ── Spieltheorie (neu) ───────────────────────────────────────────────────
     {"id":"matching-pennies","name":"Matching Pennies","icon":"🪙","beschreibung":"Zwei Spieler legen gleichzeitig eine Münze auf den Tisch. Einer gewinnt bei gleichen Seiten, der andere bei verschiedenen. Gibt es eine optimale Strategie?","typ":"Nullsummenspiel","schwierigkeit":"Einsteiger","dauer":"4 min","kategorie":"Spieltheorie"},
     {"id":"cake-cutting","name":"Cake Cutting","icon":"🎂","beschreibung":"Wie teilt man einen Kuchen zwischen zwei Personen fair auf, ohne eine Instanz als Schiedsrichter? Die Lösung ist so einfach wie elegant.","typ":"Fairness-Algorithmus","schwierigkeit":"Einsteiger","dauer":"3 min","kategorie":"Spieltheorie"},
+    {"id":"parrondo","name":"Parrondos Paradoxon","icon":"🎲","beschreibung":"Zwei Spiele, bei denen du langfristig verlierst. Spiele sie abwechselnd – und plötzlich gewinnst du. Wie kann aus zwei Verlierern ein Gewinner werden?","typ":"Probabilistik-Paradox","schwierigkeit":"Fortgeschritten","dauer":"5 min","kategorie":"Spieltheorie"},
     # ── Statistik (neu) ──────────────────────────────────────────────────────
     {"id":"berkson","name":"Das Berkson-Paradoxon","icon":"🏥","beschreibung":"Im Krankenhaus scheinen Raucher seltener Lungenkrebs zu haben. Ein scheinbarer Widerspruch – erklärt durch verzerrte Stichproben.","typ":"Statistik-Paradox","schwierigkeit":"Mittel","dauer":"4 min","kategorie":"Statistik"},
     {"id":"p-hacking","name":"P-Hacking","icon":"🎰","beschreibung":"Ein Forscher testet 20 Hypothesen und findet eine mit p < 0,05. Ist das ein echter Befund? Die gefährlichste Methode der modernen Wissenschaft.","typ":"Wissenschaftsmethodik","schwierigkeit":"Mittel","dauer":"5 min","kategorie":"Statistik"},
@@ -3083,6 +3084,23 @@ GENERIC_PUZZLES: dict = {
         "erklaerung": "<p>Der Schneider (Alice) wird genau in der Mitte schneiden — denn er weiß, dass Bob das größere Stück nimmt. Beide erhalten mindestens 50 % in ihrer eigenen Bewertung. Das Verfahren ist <em>proportional</em> (jeder ≥ 1/n) und <em>envy-free</em> (keiner beneidet den anderen) — ohne jegliche Kommunikation über Präferenzen.</p>",
         "kontext": "<p>Für n &gt; 2 Personen ist envy-free Teilung algorithmisch komplex. Das Selfridge-Conway-Verfahren (1960/1993) löst es für 3 Personen endlich; für n Personen wurde erst 2016 ein endlicher Algorithmus gefunden (Aziz & Mackenzie).</p>",
         "erkenntnis": "Faire Verfahren brauchen keine Informationen über Präferenzen — sie müssen nur die richtigen Anreize setzen. Das 'Du schneidest, ich wähle'-Prinzip nutzt egoistisches Verhalten als Design-Element.",
+    },
+    "parrondo": {
+        "id": "parrondo", "name": "Parrondos Paradoxon", "icon": "🎲",
+        "farbe": "violet", "kategorie": "Spieltheorie",
+        "schwierigkeit": "Fortgeschritten", "dauer": "5 min",
+        "setup": "Du hast zwei Münzspiele, beide sind leicht <em>unfair</em> zu deinen Ungunsten: <br><br><strong>Spiel A:</strong> eine einzige Münze — Gewinn mit Wahrscheinlichkeit 0,495, Verlust mit 0,505. Pro Runde ±1 €.<br><br><strong>Spiel B:</strong> zwei Münzen, abhängig von deinem Kapital. Ist dein Kapital durch 3 teilbar, wirfst du die 'schlechte' Münze (Gewinn 0,095, Verlust 0,905). Sonst die 'gute' Münze (Gewinn 0,745, Verlust 0,255). Auch pro Runde ±1 €.<br><br>Einzeln gespielt verlieren beide Spiele langfristig.",
+        "frage": "Was passiert, wenn du Spiel A und Spiel B abwechselst (z. B. AABBAABB… oder zufällig gemischt)?",
+        "optionen": [
+            {"text": "Der Verlust wird langsamer, aber du verlierst weiter", "hinweis": "Mittelwert der Verlustraten?"},
+            {"text": "Es bleibt neutral — Gewinne und Verluste gleichen sich aus", "hinweis": "Durchschnitt zweier Verlierer = Verlierer?"},
+            {"text": "Du gewinnst langfristig — zwei Verlierer werden zum Gewinner", "hinweis": "Das ist das Paradoxon"},
+            {"text": "Das Ergebnis hängt vom Startkapital ab", "hinweis": "Markov-Kette konvergiert zu einer Grenzverteilung"},
+        ],
+        "loesung_text": "Du gewinnst — zwei verlierende Spiele erzeugen gemischt einen positiven Erwartungswert",
+        "erklaerung": "<p>Spiel B verliert allein, weil das Kapital zu oft in Zustände fällt, in denen die 'schlechte' Münze gewürfelt wird. Spiel A ist fast fair — aber wenn du A einwirfst, verschiebst du die Verteilung des Kapitals modulo 3 weg von der 'Falle', in die Spiel B dich treibt. Mischst du beide (z. B. 50:50 zufällig), wird die stationäre Verteilung von Spiel B gestört — und der Erwartungswert kippt ins Positive. Simuliert man 100 000 Runden mit AABB-Zyklus, wächst das Kapital im Mittel um ~0,015 € pro Runde.</p>",
+        "kontext": "<p>Juan Parrondo, spanischer Physiker, entdeckte dieses Paradoxon 1996 bei Untersuchungen zu 'flashing ratchets' — Mechanismen, bei denen ein Teilchen durch ständiges Umschalten zwischen zwei Potenzialen Energie aus thermischem Rauschen gewinnt. Das Prinzip steckt heute in Modellen für Evolutionsbiologie, Finanzmärkte und molekulare Motoren.</p><p>Wichtig: Die Spiele müssen <em>gekoppelt</em> sein — Spiel B hängt vom Kapital ab. Zwei unabhängige Verliererspiele kann man beliebig mischen, und der Erwartungswert bleibt negativ.</p>",
+        "erkenntnis": "Der Mittelwert zweier Prozesse muss nicht der Prozess des Mittelwerts sein. Nichtlineare Kopplung kann aus zwei Verlusten einen Gewinn machen — ein tiefer Hinweis darauf, dass Dynamik und Zeitreihenfolge wichtiger sind als Einzelstatistiken.",
     },
     # ── Statistik ─────────────────────────────────────────────────────────
     "berkson": {
