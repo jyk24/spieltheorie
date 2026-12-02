@@ -1,0 +1,37 @@
+{% if richtig %}
+<div class="bg-green-50 border border-green-200 rounded-xl p-4">
+  <p class="font-semibold text-green-800">✓ Du bist standhaft geblieben.</p>
+  <p class="text-sm text-green-700 mt-2">
+    Linie <strong>C</strong> ist tatsächlich gleich lang wie die Zielgerade – deine Wahrnehmung hat
+    Recht gegen die Gruppe behalten. Du gehörst zu den <strong>25%</strong>, die bei Asch in <em>jedem</em>
+    Durchgang unabhängig blieben.
+  </p>
+  <p class="text-sm text-green-700 mt-2">
+    Das klingt heroisch, ist aber aufwändig: Studien zeigen, dass Dissens kognitiv und emotional
+    Energie kostet – das Gehirn verarbeitet die Diskrepanz messbar im anterioren cingulären Cortex.
+  </p>
+</div>
+{% elif konformitaet %}
+<div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+  <p class="font-semibold text-amber-800">⚠ Du hast dich der Gruppe angeschlossen.</p>
+  <p class="text-sm text-amber-700 mt-2">
+    Die richtige Antwort war <strong>C</strong>, nicht B. Linie B ist deutlich länger als die
+    Zielgerade – aber sieben einstimmige Stimmen wiegen schwer. Du bist in guter Gesellschaft:
+    <strong>37%</strong> aller Antworten bei Asch folgten genau diesem Muster.
+  </p>
+  <p class="text-sm text-amber-700 mt-2">
+    Wichtig: Das heißt nicht, dass du „schwach" bist. Konformität ist ein evolutionär sinnvoller
+    Reflex – in unserer Vergangenheit lag die Gruppe meistens richtig, und sozialer Ausschluss war
+    tödlich. Der Reflex kostet uns heute nur manchmal die Wahrheit.
+  </p>
+</div>
+{% else %}
+<div class="bg-rose-50 border border-rose-200 rounded-xl p-4">
+  <p class="font-semibold text-rose-800">✗ Linie A ist deutlich kürzer.</p>
+  <p class="text-sm text-rose-700 mt-2">
+    Die richtige Antwort war <strong>C</strong>. Interessant: In Aschs Studie wählte fast niemand
+    eine dritte, ebenfalls falsche Option. Die beiden häufigsten Muster waren <em>richtig bleiben</em>
+    oder <em>der Gruppe folgen</em>. Eine spontane dritte Antwort wäre ein eigenes Signal gewesen.
+  </p>
+</div>
+{% endif %}

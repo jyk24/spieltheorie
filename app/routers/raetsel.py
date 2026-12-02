@@ -631,6 +631,7 @@ RAETSEL_META = [
     {"id":"planungsfehlschluss","name":"Der Planungsfehlschluss","icon":"📅","beschreibung":"Studenten schätzten, wie lange ihre Abschlussarbeit dauert. Selbst der 'pessimistischste Fall' lag drastisch daneben. Kahneman & Tversky (1979): Warum wir systematisch zu optimistisch planen.","typ":"Kognitions-Experiment","schwierigkeit":"Einsteiger","dauer":"3 min","kategorie":"Kognition"},
     {"id":"attributionsfehler","name":"Fundamentaler Attributionsfehler","icon":"🎭","beschreibung":"Versuchspersonen schrieben pro-Castro-Aufsätze – zufällig zugewiesen. Trotzdem schlossen Leser auf die wahre Meinung der Autoren. Lee Ross (1977): Wir sehen Persönlichkeit statt Situation.","typ":"Psychologie-Experiment","schwierigkeit":"Einsteiger","dauer":"3 min","kategorie":"Psychologie"},
     {"id":"schlaeger-ball","name":"Schläger und Ball","icon":"⚾","beschreibung":"Ein Schläger und ein Ball kosten zusammen 1,10 €. Der Schläger kostet 1 € mehr als der Ball. Wie viel kostet der Ball?","typ":"Kognitionstest","schwierigkeit":"Einsteiger","dauer":"1 min","kategorie":"Kognition"},
+    {"id":"asch-konformitaet","name":"Das Asch-Experiment","icon":"📏","beschreibung":"Welche Linie ist gleich lang? Die Antwort ist offensichtlich – bis 7 Mitstudenten einstimmig die falsche nennen. Solomon Asch (1951) zeigte: 75% von uns beugen sich mindestens einmal der Gruppe – gegen die eigene Wahrnehmung.","typ":"Sozialpsychologie","schwierigkeit":"Mittel","dauer":"5 min","kategorie":"Psychologie"},
 ]
 
 
@@ -4113,6 +4114,25 @@ def pawlow_hund_antwort(request: Request, antwort: str = Form(...)):
         request,
         "partials/pawlow_hund_result.html",
         {"antwort": antwort, "correct": correct},
+    )
+
+
+@router.get("/asch-konformitaet", response_class=HTMLResponse)
+def asch_konformitaet_page(request: Request):
+    ctx = {"active_page": "raetsel", **_nav_context("asch-konformitaet")}
+    return templates.TemplateResponse(request, "raetsel/asch_konformitaet.html", ctx)
+
+
+@router.post("/asch-konformitaet/antwort", response_class=HTMLResponse)
+def asch_konformitaet_antwort(request: Request, antwort: str = Form(...)):
+    # Korrekte Antwort ist "C" (C ist in Wahrheit die gleich lange Linie wie die Zielgerade).
+    # "B" ist die Gruppenantwort – das Standard-Konformitätsmuster bei Asch.
+    richtig = antwort == "C"
+    konformitaet = antwort == "B"
+    return templates.TemplateResponse(
+        request,
+        "partials/asch_konformitaet_result.html",
+        {"antwort": antwort, "richtig": richtig, "konformitaet": konformitaet},
     )
 
 
