@@ -115,7 +115,7 @@ LERNPFADE = [
         "steps": [
             {"typ": "raetsel", "titel": "Informationskaskade",         "icon": "🫧", "dauer": "5 min", "schwierigkeit": "Mittel",          "id": "informationskaskade",     "beschreibung": "Warum rationale Individuen kollektiv irren"},
             {"typ": "spiel",   "titel": "Öffentliche-Güter-Spiel",     "icon": "🎮", "dauer": "5 min", "schwierigkeit": "Einstieg",         "url": "/spiele/public-goods",   "beschreibung": "Trittbrettfahrer vs. Kooperation im Gruppenspiel"},
-            {"typ": "raetsel", "titel": "Stag Hunt – Hirschjagd",      "icon": "🦌", "dauer": "5 min", "schwierigkeit": "Mittel",          "id": "hirschjagd",              "beschreibung": "Koordinationsdilemma: Sicherheit vs. hoher Lohn"},
+            {"typ": "spiel",   "titel": "Stag Hunt – Hirschjagd",      "icon": "🦌", "dauer": "5 min", "schwierigkeit": "Mittel",          "url": "/spiele/stag-hunt",      "beschreibung": "Koordinationsdilemma: Sicherheit vs. hoher Lohn"},
             {"typ": "theorie", "titel": "Evolutionäre Spieltheorie",   "icon": "📖", "dauer": "8 min", "schwierigkeit": "Fortgeschritten",  "url": "/grundlagen",            "beschreibung": "ESS, Replikator-Dynamik und evolutionäre Stabilität"},
             {"typ": "spiel",   "titel": "Iterated Prisoner's Dilemma", "icon": "🎮", "dauer": "5 min", "schwierigkeit": "Mittel",          "url": "/spiele/gefangenendilemma", "beschreibung": "Tit-for-Tat und die Macht der Wiederholung"},
             {"typ": "raetsel", "titel": "Braess-Paradoxon",            "icon": "🛣️","dauer": "5 min", "schwierigkeit": "Fortgeschritten",  "id": "braess",                  "beschreibung": "Eine neue Straße macht alle langsamer – warum?"},
@@ -205,6 +205,7 @@ LERNPFADE = [
             {"typ": "raetsel", "id": "collatz-vermutung", "titel": "Collatz-Vermutung",            "icon": "🔄", "dauer": "5 min", "schwierigkeit": "Mittel",         "beschreibung": ""},
             {"typ": "raetsel", "id": "gabriels-trompete", "titel": "Gabriels Trompete",            "icon": "🎺", "dauer": "5 min", "schwierigkeit": "Fortgeschritten","beschreibung": ""},
             {"typ": "raetsel", "id": "ramanujan-summe",   "titel": "1+2+3+… = −1/12",             "icon": "🔢", "dauer": "5 min", "schwierigkeit": "Experte",        "beschreibung": ""},
+            {"typ": "raetsel", "id": "schubfach-prinzip", "titel": "Das Schubfachprinzip",         "icon": "🗄️","dauer": "4 min", "schwierigkeit": "Einstieg",       "beschreibung": ""},
         ],
     },
     {
@@ -235,6 +236,7 @@ LERNPFADE = [
             {"typ": "raetsel", "id": "barbier-paradoxon",  "titel": "Das Barbier-Paradoxon",     "icon": "✂️", "dauer": "4 min", "schwierigkeit": "Fortgeschritten","beschreibung": ""},
             {"typ": "raetsel", "id": "piraten",            "titel": "Das Piratenspiel",          "icon": "🏴‍☠️", "dauer": "5 min", "schwierigkeit": "Fortgeschritten","beschreibung": ""},
             {"typ": "raetsel", "id": "henker",             "titel": "Das Henkerparadoxon",       "icon": "⚖️", "dauer": "5 min", "schwierigkeit": "Fortgeschritten","beschreibung": ""},
+            {"typ": "raetsel", "id": "zwei-generaele",     "titel": "Das Zwei-Generäle-Problem", "icon": "⚔️", "dauer": "5 min", "schwierigkeit": "Fortgeschritten","beschreibung": ""},
         ],
     },
     {
@@ -353,6 +355,7 @@ LERNPFADE = [
             {"typ": "raetsel", "id": "braess",           "titel": "Braess-Paradoxon",          "icon": "🛣️", "dauer": "5 min", "schwierigkeit": "Fortgeschritten","beschreibung": ""},
             {"typ": "raetsel", "id": "condorcet",        "titel": "Condorcet-Paradoxon",       "icon": "🗳️", "dauer": "5 min", "schwierigkeit": "Fortgeschritten","beschreibung": ""},
             {"typ": "raetsel", "id": "sekretaerin",      "titel": "Sekretärinnen-Problem",     "icon": "📋",  "dauer": "5 min", "schwierigkeit": "Fortgeschritten","beschreibung": ""},
+            {"typ": "raetsel", "id": "arrow-theorem",    "titel": "Arrows Unmöglichkeits­theorem","icon": "🗳️", "dauer": "5 min", "schwierigkeit": "Fortgeschritten","beschreibung": ""},
         ],
     },
 ]

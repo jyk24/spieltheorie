@@ -631,6 +631,10 @@ RAETSEL_META = [
     {"id":"planungsfehlschluss","name":"Der Planungsfehlschluss","icon":"📅","beschreibung":"Studenten schätzten, wie lange ihre Abschlussarbeit dauert. Selbst der 'pessimistischste Fall' lag drastisch daneben. Kahneman & Tversky (1979): Warum wir systematisch zu optimistisch planen.","typ":"Kognitions-Experiment","schwierigkeit":"Einsteiger","dauer":"3 min","kategorie":"Kognition"},
     {"id":"attributionsfehler","name":"Fundamentaler Attributionsfehler","icon":"🎭","beschreibung":"Versuchspersonen schrieben pro-Castro-Aufsätze – zufällig zugewiesen. Trotzdem schlossen Leser auf die wahre Meinung der Autoren. Lee Ross (1977): Wir sehen Persönlichkeit statt Situation.","typ":"Psychologie-Experiment","schwierigkeit":"Einsteiger","dauer":"3 min","kategorie":"Psychologie"},
     {"id":"schlaeger-ball","name":"Schläger und Ball","icon":"⚾","beschreibung":"Ein Schläger und ein Ball kosten zusammen 1,10 €. Der Schläger kostet 1 € mehr als der Ball. Wie viel kostet der Ball?","typ":"Kognitionstest","schwierigkeit":"Einsteiger","dauer":"1 min","kategorie":"Kognition"},
+    # ── Neue Rätsel (2026-12-03) ────────────────────────────────────────────────
+    {"id":"schubfach-prinzip","name":"Das Schubfachprinzip","icon":"🗄️","beschreibung":"13 Menschen in einem Raum – zwei haben garantiert im selben Monat Geburtstag. In einer Stadt mit 1 Mio. Einwohnern teilen mindestens zwei exakt dieselbe Anzahl Haare. Trivial oder tief?","typ":"Mathematik-Prinzip","schwierigkeit":"Einsteiger","dauer":"4 min","kategorie":"Mathematik"},
+    {"id":"zwei-generaele","name":"Das Zwei-Generäle-Problem","icon":"⚔️","beschreibung":"Zwei Armeen müssen gleichzeitig angreifen, um zu gewinnen. Boten laufen übers feindliche Tal und können abgefangen werden. Wie viele Bestätigungen reichen für sichere Koordination? Die Antwort überrascht jeden Informatiker.","typ":"Impossibility-Theorem","schwierigkeit":"Fortgeschritten","dauer":"5 min","kategorie":"Logik"},
+    {"id":"arrow-theorem","name":"Arrows Unmöglichkeits­theorem","icon":"🗳️","beschreibung":"Kenneth Arrow (1951) bewies: Es gibt kein Wahlsystem, das drei scheinbar harmlose Fairness-Kriterien gleichzeitig erfüllt – sobald mindestens drei Optionen zur Wahl stehen. Demokratie hat ein mathematisches Problem.","typ":"Sozial-Wahl-Theorie","schwierigkeit":"Fortgeschritten","dauer":"5 min","kategorie":"Spieltheorie"},
 ]
 
 
@@ -4063,6 +4067,58 @@ GENERIC_PUZZLES: dict = {
         "erklaerung": "<p>Ball = x. Schläger = x + 1,00 €. Zusammen: x + (x + 1,00) = 1,10 €.</p><p>→ 2x = 0,10 → x = <strong>0,05 €</strong></p><p>Die meisten Menschen nennen spontan 10 Cent. Das ist falsch: Wäre der Ball 10 Cent, würde der Schläger 1,10 € kosten – und zusammen käme man auf 1,20 €, nicht auf 1,10 €.</p>",
         "kontext": "<p><strong>Der Cognitive Reflection Test (CRT)</strong> - Shane Frederick, 2005</p><p>Diese Aufgabe ist eine von drei Fragen des bekanntesten Tests zur kognitiven Reflexionsfaehigkeit. Er misst, ob jemand die schnelle, impulsive Antwort uebernimmt - oder inne haelt und nachrechnet.</p><p>Daniel Kahneman beschreibt dieses Phaenomen in <em>Thinking, Fast and Slow</em> (2011) als Konflikt zwischen <strong>System 1</strong> (schnell, automatisch, intuitiv) und <strong>System 2</strong> (langsam, bewusst, analytisch). System 1 liefert blitzschnell '10 Cent' als plausible Antwort - und System 2 uebernimmt diese oft ungeprueft.</p><ul class=\"list-disc ml-4 mt-2 space-y-1 text-sm\"><li>Nur ~20% der Probanden in Fredericks Originalstudien gaben sofort die richtige Antwort</li><li>Studierende an MIT und Harvard lagen mehrheitlich falsch</li><li>Der CRT-Score korreliert mit Ergebnissen in Wahrscheinlichkeitsaufgaben und Wirtschaftsspielen</li><li>Wer sich mehr Zeit nimmt, liegt haeufiger richtig - unabhaengig von Intelligenz</li></ul>",
         "erkenntnis": "Die erste plausible Antwort ist nicht immer die richtige. Intuitionen sollten bei konkreten Rechenaufgaben kurz gegengeprüft werden – ein einziger Satz Algebra hätte gereicht.",
+    },
+    # ── Neue Rätsel (2026-12-03) ──────────────────────────────────────────────
+    "schubfach-prinzip": {
+        "id": "schubfach-prinzip", "name": "Das Schubfachprinzip", "icon": "🗄️",
+        "farbe": "violet", "kategorie": "Mathematik", "schwierigkeit": "Einsteiger", "dauer": "4 min",
+        "setup_label": "Das Prinzip:",
+        "setup": "Dirichlet formulierte 1834 eine Trivialität: Wenn du <strong>n+1 Objekte</strong> auf <strong>n Schubfächer</strong> verteilst, enthält mindestens ein Fach zwei Objekte. So offensichtlich, dass man es übersehen will – und so mächtig, dass es ganze Beweise trägt.",
+        "frage": "Berlin hat ~3,7 Mio. Einwohner. Ein durchschnittlicher Mensch hat höchstens ~150&nbsp;000 Kopfhaare. Was folgt daraus?",
+        "optionen": [
+            {"text": "Mindestens zwei Berliner haben exakt dieselbe Anzahl Kopfhaare", "hinweis": "Schubfächer sind die möglichen Haarzahlen"},
+            {"text": "Das lässt sich ohne Zählen nicht entscheiden", "hinweis": "Empirische Frage?"},
+            {"text": "Nur statistisch wahrscheinlich, aber nicht garantiert", "hinweis": "Wie viele Fächer gibt es?"},
+            {"text": "Mit ~25-facher Wahrscheinlichkeit", "hinweis": "3,7 Mio. / 150 Tsd. ≈ 25"},
+        ],
+        "loesung_text": "Garantiert — tatsächlich teilen sich ~25 Berliner im Schnitt jede Haarzahl.",
+        "erklaerung": "<p>Es gibt <strong>höchstens 150 001</strong> mögliche Haarzahlen (0 bis 150 000). Das sind die Schubfächer. Wir haben aber <strong>3,7 Mio. Berliner</strong> als Objekte. 3 700 000 / 150 001 ≈ 24,7 – also teilen sich im Durchschnitt 25 Menschen jede mögliche Haarzahl.</p><p>Das Prinzip ist dabei kein statistisches Argument – es ist <strong>mathematisch zwingend</strong>, sobald du mehr Objekte als Fächer hast.</p>",
+        "kontext": "<p><strong>Weitere überraschende Anwendungen:</strong></p><ul class=\"list-disc ml-4 mt-2 space-y-1\"><li><strong>Geburtstage:</strong> 13 Menschen → zwei im gleichen Monat (12 Fächer). 367 Menschen → zwei am gleichen Kalendertag.</li><li><strong>Ramsey-Theorie:</strong> In jeder Gruppe von 6 Personen gibt es entweder 3, die einander kennen, oder 3, die sich alle fremd sind. Reine Schubfach-Kombinatorik.</li><li><strong>Approximation:</strong> Unter je 5 beliebigen ganzen Zahlen gibt es garantiert zwei, deren Differenz durch 4 teilbar ist (Reste mod 4 → 4 Fächer, 5 Zahlen).</li><li><strong>Sockenschublade:</strong> Mit 10 schwarzen und 10 weißen Socken genügt es, im Dunkeln 3 zu ziehen, um ein Paar zu haben – nicht 11.</li></ul><p>Das Prinzip stammt von Johann Peter Gustav Lejeune <strong>Dirichlet</strong> (1834) und heißt im Englischen „pigeonhole principle“ – weil er Tauben in Schläge statt Objekte in Fächer steckte.</p>",
+        "erkenntnis": "Mathematische Macht liegt nicht nur in Formeln, sondern in Perspektivwechsel. „Zähle Fächer statt Zahlen“ ist eine der produktivsten Beweisstrategien überhaupt.",
+    },
+    "zwei-generaele": {
+        "id": "zwei-generaele", "name": "Das Zwei-Generäle-Problem", "icon": "⚔️",
+        "farbe": "rose", "kategorie": "Logik", "schwierigkeit": "Fortgeschritten", "dauer": "5 min",
+        "setup_label": "Das Szenario:",
+        "setup": "Zwei befreundete Armeen lagern an gegenüberliegenden Hügeln. Dazwischen: die feindliche Stadt. Nur ein gemeinsamer, <strong>gleichzeitiger</strong> Angriff gewinnt – allein angreifen ist Selbstmord. Kommunizieren können die Generäle nur über Boten, die das feindliche Tal durchqueren und <strong>abgefangen</strong> werden können.<br><br>General A schickt: <em>„Angriff morgen um 6 Uhr.“</em> Doch er weiß nicht, ob die Nachricht angekommen ist. Also schickt B eine Bestätigung. Doch B weiß nicht, ob <em>die</em> ankam. Also schickt A eine Bestätigung der Bestätigung …",
+        "frage": "Nach wie vielen Boten sind sich beide Generäle sicher, dass der jeweils andere angreift?",
+        "optionen": [
+            {"text": "Nach 3 Boten (Nachricht + 2 Bestätigungen)", "hinweis": "Reicht das wirklich?"},
+            {"text": "Nach 7 Boten (ein gängiger Netzwerk-Handshake)", "hinweis": "Common-Knowledge-Level 3"},
+            {"text": "Niemals – es gibt keine endliche Lösung", "hinweis": "Common-Knowledge-Problem"},
+            {"text": "Sobald beide Seiten unabhängig denselben Plan ableiten", "hinweis": "Schelling-Fokuspunkt?"},
+        ],
+        "loesung_text": "Niemals — kein endlicher Austausch garantiert gemeinsame Sicherheit.",
+        "erklaerung": "<p>Egal wie viele Bestätigungen fliegen: Der <em>letzte</em> Bote kann abgefangen worden sein. Sein Absender weiß dann nicht, ob der Empfänger noch glaubt, dass der Plan steht. Formal: Es existiert kein Protokoll über einen unzuverlässigen Kanal, das <strong>Common Knowledge</strong> („ich weiß, dass du weißt, dass ich weiß …“) in endlich vielen Schritten herstellt.</p><p>Jim Gray bewies 1978 die Unmöglichkeit; Halpern & Moses formalisierten sie 1984 in <em>„Knowledge and Common Knowledge in a Distributed Environment“</em>.</p>",
+        "kontext": "<p><strong>Warum funktioniert dann das Internet?</strong> TCP, SSL und Konsens-Protokolle wie Paxos oder Raft <em>umgehen</em> das Problem — sie lösen es nicht. Statt Gewissheit garantieren sie:</p><ul class=\"list-disc ml-4 mt-2 space-y-1\"><li><strong>Hinreichend hohe Wahrscheinlichkeit</strong> (TCPs 3-Wege-Handshake: Verlust nur bei gleichzeitigem Ausfall mehrerer Pakete).</li><li><strong>Fortschritt mit Rollback</strong> (Datenbank-Transaktionen: Entweder beide Seiten committen oder beide rollen zurück).</li><li><strong>Byzantinische Konsens-Protokolle</strong> (Blockchain, Lamport): endgültige Einigung, aber nur mit Mehrheit ehrlicher Knoten.</li></ul><p>Das Theorem hat auch soziale Konsequenzen: Zwei Menschen können nie <strong>beweisbar sicher</strong> sein, dass sie dieselbe Erwartung teilen — nur praktisch. Deshalb sind Normen, Rituale und wiederholte Interaktion so wichtig: Sie <em>erzeugen Vertrauen durch Redundanz</em>, nicht durch Beweis.</p>",
+        "erkenntnis": "Perfekte Koordination über unzuverlässige Kanäle ist unmöglich — und doch funktionieren Armeen, Firmen und das Internet. Die Lösung ist nicht Gewissheit, sondern robuste Protokolle, die Fehler tolerieren.",
+    },
+    "arrow-theorem": {
+        "id": "arrow-theorem", "name": "Arrows Unmöglichkeitstheorem", "icon": "🗳️",
+        "farbe": "amber", "kategorie": "Spieltheorie", "schwierigkeit": "Fortgeschritten", "dauer": "5 min",
+        "setup_label": "Das Setup:",
+        "setup": "Drei Freunde wählen aus drei Pizzen aus (M = Margherita, P = Prosciutto, V = Vegetariana). Ihre individuellen Rangfolgen:<br><br><strong>Anna:</strong> M &gt; P &gt; V<br><strong>Ben:</strong> P &gt; V &gt; M<br><strong>Clara:</strong> V &gt; M &gt; P<br><br>Welche Pizza sollte die Gruppe nehmen? <em>Jede</em> paarweise Mehrheitsabstimmung liefert ein anderes Ergebnis: M schlägt P, P schlägt V, V schlägt M. Ein <strong>zyklisches</strong> Gruppenurteil aus rationalen Einzelpräferenzen.",
+        "frage": "Kenneth Arrow (1951) fragte: Gibt es ein <em>faires</em> Wahlsystem, das solche Zyklen vermeidet?",
+        "optionen": [
+            {"text": "Ja – Mehrheitswahl erfüllt alle sinnvollen Kriterien", "hinweis": "Condorcet-Paradox?"},
+            {"text": "Ja – Rangfolgen-Addition (Borda) löst das Problem", "hinweis": "Borda ist nicht immun"},
+            {"text": "Nein – ab 3 Optionen gibt es kein System, das 3 natürliche Fairness-Axiome erfüllt", "hinweis": "Nur eine Diktatur erfüllt alle"},
+            {"text": "Nur mit mehr als 3 Optionen wird es problematisch", "hinweis": "Umgekehrt"},
+        ],
+        "loesung_text": "Unmöglich — jedes nicht-diktatorische System verletzt mindestens eines der drei Axiome.",
+        "erklaerung": "<p>Arrows Satz zeigt: Für ≥3 Optionen und ≥2 Wähler kann <strong>kein</strong> Aggregationsverfahren gleichzeitig diese drei Kriterien erfüllen:</p><ol class=\"list-decimal ml-4 mt-2 space-y-1\"><li><strong>Universal Domain (U):</strong> Jede beliebige individuelle Rangfolge ist zulässig.</li><li><strong>Pareto-Effizienz (P):</strong> Wenn <em>alle</em> X vor Y stellen, dann auch das Gruppenergebnis.</li><li><strong>Unabhängigkeit irrelevanter Alternativen (IIA):</strong> Die Gruppenrangfolge zwischen X und Y hängt nur von den individuellen Rangfolgen von X und Y ab, nicht von anderen Optionen Z.</li></ol><p>Der einzige Mechanismus, der alle drei erfüllt, ist eine <strong>Diktatur</strong>: eine einzige Person entscheidet, der Rest wird ignoriert.</p><p>Arrow bekam 1972 den Nobelpreis dafür.</p>",
+        "kontext": "<p><strong>Warum funktionieren Wahlen trotzdem?</strong> Reale Systeme opfern immer mindestens ein Axiom:</p><ul class=\"list-disc ml-4 mt-2 space-y-1\"><li><strong>Mehrheitswahl</strong> verletzt U (Condorcet-Zyklen) oder liefert kein eindeutiges Ergebnis.</li><li><strong>Borda-Zählung</strong> verletzt IIA: Eine chancenlose vierte Option kann das Ergebnis zwischen den ersten beiden umkehren (vgl. Al Gore vs. Bush vs. Nader 2000).</li><li><strong>Approval Voting / Ranked Choice</strong> umgeht Arrow durch andere Information (Zustimmung statt Rang).</li><li><strong>Satterthwaite-Gibbard-Theorem (1973/1975)</strong> geht weiter: Jede nicht-diktatorische Wahl ist manipulierbar — strategisches Wählen zahlt sich immer aus.</li></ul><p>Die soziale Konsequenz: „Der Volkswille“ ist kein mathematisches Objekt, sondern eine Konstruktion, die von der Wahlregel abhängt. Verschiedene Verfahren für dieselben Präferenzen ergeben verschiedene „Gewinner“ — und jedes kann plausibel „fair“ begründet werden.</p>",
+        "erkenntnis": "Demokratie ist nicht die Aggregation eines verborgenen Volkswillens, sondern die kollektive Einigung auf eine <em>Regel</em>, mit deren systematischen Schwächen wir leben. Wer die Regel ändert, ändert den „Willen“.",
     },
 }
 
