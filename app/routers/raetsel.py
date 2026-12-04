@@ -631,6 +631,10 @@ RAETSEL_META = [
     {"id":"planungsfehlschluss","name":"Der Planungsfehlschluss","icon":"📅","beschreibung":"Studenten schätzten, wie lange ihre Abschlussarbeit dauert. Selbst der 'pessimistischste Fall' lag drastisch daneben. Kahneman & Tversky (1979): Warum wir systematisch zu optimistisch planen.","typ":"Kognitions-Experiment","schwierigkeit":"Einsteiger","dauer":"3 min","kategorie":"Kognition"},
     {"id":"attributionsfehler","name":"Fundamentaler Attributionsfehler","icon":"🎭","beschreibung":"Versuchspersonen schrieben pro-Castro-Aufsätze – zufällig zugewiesen. Trotzdem schlossen Leser auf die wahre Meinung der Autoren. Lee Ross (1977): Wir sehen Persönlichkeit statt Situation.","typ":"Psychologie-Experiment","schwierigkeit":"Einsteiger","dauer":"3 min","kategorie":"Psychologie"},
     {"id":"schlaeger-ball","name":"Schläger und Ball","icon":"⚾","beschreibung":"Ein Schläger und ein Ball kosten zusammen 1,10 €. Der Schläger kostet 1 € mehr als der Ball. Wie viel kostet der Ball?","typ":"Kognitionstest","schwierigkeit":"Einsteiger","dauer":"1 min","kategorie":"Kognition"},
+    # ── Neue Rätsel ───────────────────────────────────────────────────────────
+    {"id":"zwei-kinder","name":"Das Zwei-Kinder-Paradoxon","icon":"👨‍👩‍👧","beschreibung":"„Ich habe zwei Kinder. Eines davon ist ein Junge.“ Mit welcher Wahrscheinlichkeit sind beide Jungen? Die Antwort ist nicht 1/2 – und zeigt, warum bedingte Wahrscheinlichkeit so trügerisch ist.","typ":"Wahrscheinlichkeits-Paradox","schwierigkeit":"Mittel","dauer":"4 min","kategorie":"Wahrscheinlichkeit"},
+    {"id":"benford","name":"Benfords Gesetz","icon":"1️⃣","beschreibung":"Von Einwohnerzahlen bis Aktienkursen: Die Ziffer 1 steht in rund 30% aller natürlichen Zahlen vorn – nicht in 11%. Warum das Gesetz Wirtschaftsprüfer, Wahlforscher und die Enron-Ermittler fasziniert.","typ":"Statistik-Phänomen","schwierigkeit":"Mittel","dauer":"4 min","kategorie":"Statistik"},
+    {"id":"sorites","name":"Das Sorites-Paradoxon","icon":"🏖️","beschreibung":"10.000 Sandkörner sind ein Haufen. Nimmt man eins weg, bleibt es ein Haufen. Nach 10.000 Schritten: 0 Körner sind ein Haufen? Das älteste Paradoxon über vage Begriffe – und warum klassische Logik hier versagt.","typ":"Logik-Paradox","schwierigkeit":"Mittel","dauer":"4 min","kategorie":"Logik"},
 ]
 
 
@@ -4063,6 +4067,57 @@ GENERIC_PUZZLES: dict = {
         "erklaerung": "<p>Ball = x. Schläger = x + 1,00 €. Zusammen: x + (x + 1,00) = 1,10 €.</p><p>→ 2x = 0,10 → x = <strong>0,05 €</strong></p><p>Die meisten Menschen nennen spontan 10 Cent. Das ist falsch: Wäre der Ball 10 Cent, würde der Schläger 1,10 € kosten – und zusammen käme man auf 1,20 €, nicht auf 1,10 €.</p>",
         "kontext": "<p><strong>Der Cognitive Reflection Test (CRT)</strong> - Shane Frederick, 2005</p><p>Diese Aufgabe ist eine von drei Fragen des bekanntesten Tests zur kognitiven Reflexionsfaehigkeit. Er misst, ob jemand die schnelle, impulsive Antwort uebernimmt - oder inne haelt und nachrechnet.</p><p>Daniel Kahneman beschreibt dieses Phaenomen in <em>Thinking, Fast and Slow</em> (2011) als Konflikt zwischen <strong>System 1</strong> (schnell, automatisch, intuitiv) und <strong>System 2</strong> (langsam, bewusst, analytisch). System 1 liefert blitzschnell '10 Cent' als plausible Antwort - und System 2 uebernimmt diese oft ungeprueft.</p><ul class=\"list-disc ml-4 mt-2 space-y-1 text-sm\"><li>Nur ~20% der Probanden in Fredericks Originalstudien gaben sofort die richtige Antwort</li><li>Studierende an MIT und Harvard lagen mehrheitlich falsch</li><li>Der CRT-Score korreliert mit Ergebnissen in Wahrscheinlichkeitsaufgaben und Wirtschaftsspielen</li><li>Wer sich mehr Zeit nimmt, liegt haeufiger richtig - unabhaengig von Intelligenz</li></ul>",
         "erkenntnis": "Die erste plausible Antwort ist nicht immer die richtige. Intuitionen sollten bei konkreten Rechenaufgaben kurz gegengeprüft werden – ein einziger Satz Algebra hätte gereicht.",
+    },
+    "zwei-kinder": {
+        "id": "zwei-kinder", "name": "Das Zwei-Kinder-Paradoxon", "icon": "👨‍👩‍👧",
+        "farbe": "violet", "kategorie": "Wahrscheinlichkeit",
+        "schwierigkeit": "Mittel", "dauer": "4 min",
+        "setup": "Eine Nachbarin erzählt dir: „Ich habe <strong>zwei Kinder</strong>. Eines davon ist ein Junge.“<br><br>Du weißt sonst nichts – weder, welches das jüngere ist, noch die Reihenfolge der Geburten. Angenommen, Jungen und Mädchen sind gleich wahrscheinlich.",
+        "frage": "Wie groß ist die Wahrscheinlichkeit, dass das andere Kind ebenfalls ein Junge ist?",
+        "optionen": [
+            {"text": "1/2 – die beiden Kinder sind doch unabhängig", "hinweis": "Was intuitiv wirkt, ist hier falsch."},
+            {"text": "1/3 – es gibt drei mögliche Konstellationen mit mindestens einem Jungen", "hinweis": "Bayessche Umformulierung: Welche Fälle schließt die Information aus?"},
+            {"text": "2/3 – ein Junge ist bereits bestätigt, das zweite Kind ist frei", "hinweis": "Kein zusätzliches Argument stützt diesen Wert."},
+            {"text": "Ohne Information über das Alter unbestimmt", "hinweis": "Doch, es gibt eine eindeutige Antwort."},
+        ],
+        "loesung_text": "1/3 – die Information „mindestens ein Junge“ schließt genau einen Fall aus",
+        "erklaerung": "<p>Vor der Information gibt es vier gleichwahrscheinliche Konstellationen (nach Geburtsreihenfolge): <strong>JJ, JM, MJ, MM</strong> – jede mit Wahrscheinlichkeit 1/4.</p><p>Die Aussage „mindestens ein Junge“ eliminiert nur <strong>MM</strong>. Es bleiben <strong>JJ, JM, MJ</strong>. In nur einem dieser drei Fälle sind beide Kinder Jungen.</p><p>→ P(zwei Jungen | mindestens ein Junge) = 1/3.</p>",
+        "kontext": "<p><strong>Variante „Dienstagsjunge“</strong> (Gary Foshee, 2010): „Ich habe zwei Kinder. Eines ist ein Junge, der an einem Dienstag geboren wurde.“ Überraschung – die Wahrscheinlichkeit wird zu 13/27 ≈ 0,48. Zusätzliche, scheinbar irrelevante Information verschiebt die bedingten Wahrscheinlichkeiten drastisch.</p><p>Der Schlüssel ist, wie die Information <em>entsteht</em>: Ist sie eine zufällige Beobachtung („ich traf einen der beiden Kinder, es war ein Junge“), ergibt sich 1/2. Ist sie eine Existenzaussage („mindestens eins der beiden Kinder ist ein Junge“), ergibt sich 1/3. Beide Formulierungen klingen fast gleich – die Statistik ist verschieden.</p><p>Das Paradoxon zeigt: In der Bayesschen Analyse zählt nicht nur <em>was</em> wir wissen, sondern <em>wie</em> wir es erfahren haben.</p>",
+        "erkenntnis": "Selbe Worte, verschiedene Wahrscheinlichkeiten. Bedingte Wahrscheinlichkeit hängt vom Stichprobenprozess ab, nicht nur vom Fakteninhalt. Wer Statistiken liest, muss zuerst fragen: Wie wurde die Information ausgewählt?",
+    },
+    "benford": {
+        "id": "benford", "name": "Benfords Gesetz", "icon": "1️⃣",
+        "farbe": "cyan", "kategorie": "Statistik",
+        "schwierigkeit": "Mittel", "dauer": "4 min",
+        "setup": "Nimm beliebige „natürliche“ Zahlenreihen: Einwohnerzahlen aller Städte der Welt, Längen von Flüssen, Aktienkurse, Rechnungsbeträge einer Firma, Zahlen aus Zeitungsartikeln.<br><br>Zähle für jede Zahl nur die <strong>erste Ziffer</strong> (1 bis 9) und mach daraus eine Statistik.",
+        "frage": "Wie häufig tritt die Ziffer <strong>1</strong> als erste Ziffer auf?",
+        "optionen": [
+            {"text": "Etwa 11% – jede Ziffer 1–9 kommt gleich oft vor", "hinweis": "Das wäre die Gleichverteilung – ist aber nicht, was passiert."},
+            {"text": "Etwa 30% – die 1 dominiert deutlich", "hinweis": "Benfords Beobachtung: log₁₀(2/1) ≈ 0,301."},
+            {"text": "Etwa 50% – wegen der Dekaden-Struktur", "hinweis": "Zu hoch – nicht jede Dekade zählt doppelt."},
+            {"text": "Je nach Datensatz zufällig – es gibt kein Muster", "hinweis": "Doch, über viele Skalen hinweg ist das Muster erstaunlich stabil."},
+        ],
+        "loesung_text": "Die 1 tritt in rund 30,1% der Fälle als erste Ziffer auf",
+        "erklaerung": "<p>Benfords Gesetz (1938, älter bei Newcomb 1881): Für viele natürliche Datensätze folgt die Verteilung der ersten Ziffer der Formel <strong>P(d) = log₁₀(1 + 1/d)</strong>.</p><ul class=\"list-disc ml-4 mt-2 space-y-1 text-sm\"><li>1 → 30,1 %</li><li>2 → 17,6 %</li><li>3 → 12,5 %</li><li>…</li><li>9 → nur 4,6 %</li></ul><p>Intuition: Auf einer logarithmischen Skala sind die Abstände zwischen 1 und 2 (log 2 ≈ 0,30) viel größer als zwischen 8 und 9 (log 9/8 ≈ 0,05). Datenreihen, die sich über viele Größenordnungen erstrecken und „multiplikativ“ entstehen (Wachstum, Preise, Flächen), landen daher häufiger im unteren Zifferbereich.</p>",
+        "kontext": "<p><strong>Anwendung: Betrugserkennung.</strong> Da Menschen beim Fälschen von Zahlen intuitiv gleichverteilt wählen, entdeckt die Benford-Analyse manipulierte Buchhaltungen zuverlässig. 2001 half sie, Enrons gefälschte Quartalszahlen zu identifizieren. Finanzämter und Wirtschaftsprüfer prüfen heute Rechnungen und Steuererklärungen auf Abweichungen vom erwarteten Muster.</p><p><strong>Grenzen.</strong> Benford gilt nicht für Daten, die um einen festen Wert streuen (Körpergröße, IQ) oder künstlich beschränkte Bereiche abdecken (Postleitzahlen, Telefonnummern). Es gilt am besten für Daten über viele Dekaden – wie Wahlergebnisse, Einwohnerzahlen oder physikalische Konstanten.</p>",
+        "erkenntnis": "Natürliche Zahlen sind nicht demokratisch – kleine Anfangsziffern gewinnen. Wer Daten sieht, die „zu gleichmäßig“ wirken, sollte skeptisch werden: Die Welt ist logarithmisch, nicht linear.",
+    },
+    "sorites": {
+        "id": "sorites", "name": "Das Sorites-Paradoxon", "icon": "🏖️",
+        "farbe": "amber", "kategorie": "Logik",
+        "schwierigkeit": "Mittel", "dauer": "4 min",
+        "setup": "Eubulides von Milet (ca. 400 v. Chr.) stellt fest:<br><br>1. Ein Haufen aus 10.000 Sandkörnern ist ein <strong>Haufen</strong>.<br>2. Nimmt man von einem Haufen <strong>ein einziges Korn</strong> weg, bleibt er ein Haufen.<br><br>Wiederholt angewandt folgt: 9.999 Körner sind ein Haufen, 9.998 auch, … am Ende auch 1 Korn und 0 Körner.",
+        "frage": "Was ist der Kern des Paradoxons?",
+        "optionen": [
+            {"text": "Die Prämissen sind einfach falsch – ein Haufen hat eine feste Mindestgröße", "hinweis": "Welche Zahl wäre das? Jede Grenze wirkt willkürlich."},
+            {"text": "Vage Begriffe („Haufen“) tragen keine scharfen Grenzen – die klassische Logik versagt an ihnen", "hinweis": "Das ist Kerninhalt der Philosophie der Vagheit."},
+            {"text": "Mathematische Induktion ist generell unzuverlässig", "hinweis": "Nein, sie funktioniert bei scharfen Prädikaten einwandfrei."},
+            {"text": "Es gibt keinen echten Widerspruch – man muss einfach präziser definieren", "hinweis": "Jede Präzisierung wirkt arbiträr und verschiebt das Problem nur."},
+        ],
+        "loesung_text": "Vage Begriffe haben keine scharfen Grenzen – klassische Zweiwertlogik stößt an ihre Grenze",
+        "erklaerung": "<p>Beide Prämissen wirken unverdächtig. Durch iterierte Anwendung der zweiten Prämisse führt die klassische Logik zu einem offensichtlich falschen Schluss. Wo bricht die Kette?</p><p>Es gibt keine nicht-willkürliche Zahl <em>n</em>, bei der n Körner noch ein Haufen sind, n−1 aber nicht mehr. Die Grenze ist unscharf.</p><p>Moderne Antworten: <strong>Mehrwertige Logik</strong> (es gibt Zwischenzustände zwischen „wahr“ und „falsch“), <strong>Fuzzy-Logik</strong> (Zugehörigkeit zu einem Prädikat kann z.B. 0,73 statt nur 0/1 sein), <strong>Supervaluationismus</strong> (ein Satz ist wahr genau dann, wenn er unter allen zulässigen Präzisierungen wahr ist).</p>",
+        "kontext": "<p>Dasselbe Muster taucht überall auf, wo Begriffe graduell sind: Wann ist jemand „kahl“, „reich“, „alt“? Wann wird eine Hilfe zur Bestechung? Wann endet „gerechtfertigter Krieg“? Wann wird KI zu <em>starker</em> KI?</p><p>Juristen kennen das als <em>Slippery Slope</em>. Umweltwissenschaftler als <em>Tipping Point</em>. Medizin: Wann ist ein Tumor „groß“? Die klassische Logik zwingt uns zu willkürlichen Grenzziehungen – aber sie zu <em>vermeiden</em> ist oft genauso problematisch (Rechtsunsicherheit, inkonsistente Entscheidungen).</p>",
+        "erkenntnis": "Die Welt ist analog, unsere Begriffe sind digital. Jede scharfe Grenze an einer graduellen Skala ist eine praktische Konvention – nicht eine Entdeckung. Wer das versteht, führt Debatten um „wo genau die Grenze liegt“ realistischer.",
     },
 }
 
