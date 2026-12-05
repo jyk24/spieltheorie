@@ -92,6 +92,9 @@ BASE_URL = "https://imaginative-fulfillment-production.up.railway.app"
 _SITEMAP_URLS = [
     "/", "/lernpfade", "/spieltheorie", "/denkraetsel", "/soziales", "/verhaltensoko", "/ted", "/ted/quiz", "/tagesraetsel",
     "/grundlagen", "/konzepte", "/spiele", "/raetsel",
+    "/raetsel/zwei-kinder", "/raetsel/kartoffel-paradoxon", "/raetsel/peak-end-regel",
+    "/raetsel/endowment-effekt", "/raetsel/ikea-effekt", "/raetsel/cobra-effekt",
+    "/raetsel/hofstadter-gesetz", "/raetsel/pygmalion-effekt", "/raetsel/inspection-paradox",
     "/skills", "/gedaechtnis", "/fortschritt", "/glossar",
     "/gedaechtnis/theorie", "/gedaechtnis/wortfolge", "/gedaechtnis/zahlen",
     "/gedaechtnis/corsi", "/gedaechtnis/memory", "/gedaechtnis/namen", "/gedaechtnis/karten",
