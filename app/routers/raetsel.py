@@ -33,6 +33,16 @@ RAETSEL_META = [
         "kategorie": "Wahrscheinlichkeit",
     },
     {
+        "id": "zwei-kinder",
+        "name": "Zwei-Kinder-Paradoxon",
+        "icon": "👧👦",
+        "beschreibung": "Eine Mutter sagt: „Ich habe zwei Kinder, mindestens eines ist ein Junge.\" Wie groß ist die Chance, dass das andere auch ein Junge ist? Die Antwort ist nicht 50 %.",
+        "typ": "Wahrscheinlichkeits-Paradox",
+        "schwierigkeit": "Mittel",
+        "dauer": "4 min",
+        "kategorie": "Wahrscheinlichkeit",
+    },
+    {
         "id": "spielerfehlschluss",
         "name": "Der Spielerfehlschluss",
         "icon": "🎰",
@@ -4112,6 +4122,24 @@ def pawlow_hund_antwort(request: Request, antwort: str = Form(...)):
     return templates.TemplateResponse(
         request,
         "partials/pawlow_hund_result.html",
+        {"antwort": antwort, "correct": correct},
+    )
+
+
+@router.get("/zwei-kinder", response_class=HTMLResponse)
+def zwei_kinder_page(request: Request):
+    return templates.TemplateResponse(
+        request, "raetsel/zwei_kinder.html", {"active_page": "raetsel"}
+    )
+
+
+@router.post("/zwei-kinder/antwort", response_class=HTMLResponse)
+def zwei_kinder_antwort(request: Request, antwort: str = Form(...)):
+    # antwort ∈ {"50", "33", "25"}
+    correct = (antwort == "33")
+    return templates.TemplateResponse(
+        request,
+        "partials/zwei_kinder_result.html",
         {"antwort": antwort, "correct": correct},
     )
 

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Zwei-Kinder-Paradoxon – VerhandlungsTrainer{% endblock %}
+{% block content %}
+
+<div class="max-w-2xl mx-auto">
+    <div class="mb-6">
+        <a href="/raetsel" class="text-sm text-slate-400 hover:text-indigo-600">← Alle Rätsel</a>
+        <h1 class="text-3xl font-bold text-slate-800 mt-2">👧👦 Zwei-Kinder-Paradoxon</h1>
+        <p class="text-slate-500 mt-1">Ein kleiner Satz, eine große Fehleinschätzung – der Klassiker der bedingten Wahrscheinlichkeit.</p>
+    </div>
+
+    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-6 text-sm text-slate-700">
+        <p class="font-semibold mb-3">Die Situation:</p>
+        <p class="mb-3">Eine Mutter sagt dir:</p>
+        <blockquote class="bg-white border-l-4 border-indigo-400 rounded-r p-3 italic text-slate-800 mb-3">
+            „Ich habe genau zwei Kinder. Mindestens eines davon ist ein Junge.“
+        </blockquote>
+        <div class="bg-white border border-slate-100 rounded-lg p-3 text-xs text-slate-600">
+            <p class="font-medium mb-1">Annahmen:</p>
+            <ul class="space-y-0.5">
+                <li>→ Jedes Kind ist unabhängig voneinander mit 50 % ein Junge</li>
+                <li>→ Die Reihenfolge (älter/jünger) ist uns unbekannt</li>
+                <li>→ „Mindestens eines ist ein Junge“ ist eine wahre Aussage – mehr nicht</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6" id="spiel-area">
+        <p class="font-semibold text-slate-800 mb-2">Deine Einschätzung:</p>
+        <p class="text-sm text-slate-500 mb-5">
+            Wie groß ist die Wahrscheinlichkeit, dass <strong>auch das andere Kind</strong> ein Junge ist?
+        </p>
+
+        <form hx-post="/raetsel/zwei-kinder/antwort"
+              hx-target="#spiel-area"
+              hx-swap="innerHTML"
+              class="space-y-3">
+
+            <button name="antwort" value="50" type="submit"
+                    class="w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 transition-colors">
+                <div class="font-semibold text-slate-800">50 %</div>
+                <div class="text-xs text-slate-500 mt-0.5">„Das Geschlecht des zweiten Kindes ist unabhängig – also halbe-halbe.“</div>
+            </button>
+
+            <button name="antwort" value="33" type="submit"
+                    class="w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 transition-colors">
+                <div class="font-semibold text-slate-800">1/3 ≈ 33 %</div>
+                <div class="text-xs text-slate-500 mt-0.5">„Von den möglichen Fällen passt nur einer zu zwei Jungen.“</div>
+            </button>
+
+            <button name="antwort" value="25" type="submit"
+                    class="w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 transition-colors">
+                <div class="font-semibold text-slate-800">1/4 = 25 %</div>
+                <div class="text-xs text-slate-500 mt-0.5">„Ein Viertel aller Familien hat zwei Jungen.“</div>
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

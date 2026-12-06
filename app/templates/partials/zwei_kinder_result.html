@@ -1,0 +1,90 @@
+<div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6">
+
+    {% if correct %}
+    <div class="mb-5 p-4 rounded-xl bg-emerald-50 border-2 border-emerald-300">
+        <h3 class="text-xl font-bold text-emerald-800 mb-1">Richtig! Die Antwort ist 1/3.</h3>
+        <p class="text-sm text-emerald-700">Du hast die bedingte Wahrscheinlichkeit korrekt erkannt – ein Ergebnis, das selbst Mathematiker regelmäßig in Fachartikeln diskutieren.</p>
+    </div>
+    {% elif antwort == "50" %}
+    <div class="mb-5 p-4 rounded-xl bg-amber-50 border-2 border-amber-300">
+        <h3 class="text-xl font-bold text-amber-800 mb-1">Die klassische Intuitionsfalle.</h3>
+        <p class="text-sm text-amber-700">50 % wirkt natürlich – schließlich sind Kinder voneinander unabhängig. Doch die Information „mindestens einer“ bezieht sich auf <em>beide</em> Kinder gemeinsam und schließt gezielt einen Fall aus. Die richtige Antwort ist <strong>1/3</strong>.</p>
+    </div>
+    {% else %}
+    <div class="mb-5 p-4 rounded-xl bg-slate-50 border-2 border-slate-300">
+        <h3 class="text-xl font-bold text-slate-800 mb-1">Nicht ganz.</h3>
+        <p class="text-sm text-slate-600">1/4 wäre die <em>unbedingte</em> Wahrscheinlichkeit für „zwei Jungen“ in einer zufälligen Familie. Hier haben wir aber die Zusatzinfo „mindestens einer ist ein Junge“ – das schließt eine Möglichkeit aus. Die richtige Antwort ist <strong>1/3</strong>.</p>
+    </div>
+    {% endif %}
+
+    <!-- Die 4 Fälle -->
+    <div class="mb-5">
+        <h4 class="font-bold text-slate-800 mb-3">Die vier gleich wahrscheinlichen Fälle:</h4>
+        <div class="grid grid-cols-4 gap-2 text-center text-xs">
+            <div class="p-3 rounded-lg bg-slate-100 border border-slate-200 opacity-40 line-through">
+                <div class="text-2xl mb-1">👧👧</div>
+                <div class="text-slate-500">M · M</div>
+                <div class="text-slate-400 text-[10px] mt-0.5">ausgeschlossen</div>
+            </div>
+            <div class="p-3 rounded-lg bg-blue-50 border-2 border-blue-200">
+                <div class="text-2xl mb-1">👧👦</div>
+                <div class="text-blue-700 font-medium">M · J</div>
+                <div class="text-blue-500 text-[10px] mt-0.5">möglich</div>
+            </div>
+            <div class="p-3 rounded-lg bg-blue-50 border-2 border-blue-200">
+                <div class="text-2xl mb-1">👦👧</div>
+                <div class="text-blue-700 font-medium">J · M</div>
+                <div class="text-blue-500 text-[10px] mt-0.5">möglich</div>
+            </div>
+            <div class="p-3 rounded-lg bg-emerald-50 border-2 border-emerald-300">
+                <div class="text-2xl mb-1">👦👦</div>
+                <div class="text-emerald-800 font-semibold">J · J</div>
+                <div class="text-emerald-600 text-[10px] mt-0.5">das gesuchte</div>
+            </div>
+        </div>
+        <p class="text-xs text-slate-500 mt-3 text-center">
+            Von <strong>3 verbleibenden Fällen</strong> ist genau <strong>1</strong> zwei Jungen → <strong>1/3 ≈ 33,3 %</strong>
+        </p>
+    </div>
+
+    <!-- Erklärung -->
+    <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-4 text-sm text-amber-800">
+        <p class="font-semibold mb-2">Warum verführt das Problem?</p>
+        <p class="mb-2">Unsere Intuition verwechselt zwei Fragestellungen:</p>
+        <ul class="space-y-1 list-disc list-inside text-amber-700">
+            <li>„Das <em>erste</em> Kind ist ein Junge – was ist das zweite?“ → 50 %</li>
+            <li>„<em>Mindestens eines</em> ist ein Junge – was ist das andere?“ → 1/3</li>
+        </ul>
+        <p class="mt-2">Der Unterschied: Im zweiten Fall liefert die Aussage Information über <strong>beide</strong> Kinder gleichzeitig. Sie schließt den Fall „zwei Mädchen“ aus, lässt aber die drei übrigen Fälle gleich wahrscheinlich.</p>
+    </div>
+
+    <!-- Der Dienstag-Twist -->
+    <div class="bg-violet-50 border border-violet-200 rounded-xl p-4 mb-4 text-sm text-violet-800">
+        <p class="font-semibold mb-2">🌀 Bonus – Der Dienstag-Twist (Gary Foshee, 2010):</p>
+        <p class="mb-2">Was passiert, wenn die Mutter sagt: „Mindestens eines meiner Kinder ist ein Junge, der an einem <em>Dienstag</em> geboren wurde“?</p>
+        <p class="mb-2">Unerwartet: Die Wahrscheinlichkeit für „beide Jungen“ steigt auf <strong>13/27 ≈ 48,1 %</strong>. Je spezifischer die Information, desto näher rücken wir an 50 %.</p>
+        <p class="text-xs font-mono bg-white rounded p-2">
+            P(JJ | mind. 1 Dienstag-Junge) = 13 / 27 ≈ 0,481
+        </p>
+        <p class="text-xs mt-2">Grund: Die Zusatzinformation „Dienstag“ verringert die Zahl gemischter Fälle relativ zu reinen Jungen-Paaren.</p>
+    </div>
+
+    <!-- Bezug -->
+    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 mb-5 text-sm text-indigo-700">
+        <p class="font-semibold mb-1">Entscheidungsrelevanz:</p>
+        <p class="mb-1">Das Zwei-Kinder-Paradoxon ist der Prototyp einer <strong>bedingten Wahrscheinlichkeit</strong>. In der Medizin (Wahrscheinlichkeit einer Krankheit <em>gegeben</em> einen positiven Test), in Gerichtsverfahren („DNA-Match – wie aussagekräftig?“) und in Verhandlungen („<em>mindestens</em> ein Einwand ist Preis“) führt dieselbe Fehleinschätzung regelmäßig zu groben Fehlurteilen.</p>
+        <p><strong>Regel:</strong> Jede Zusatzinformation verändert den Ergebnisraum – nicht nur, was <em>ist</em>, sondern was <em>sein könnte</em>.</p>
+    </div>
+
+    <div class="flex gap-3">
+        <a href="/raetsel/zwei-kinder" class="bg-indigo-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700">
+            Nochmal
+        </a>
+        <a href="/raetsel/monty-hall" class="border border-slate-200 text-slate-600 px-5 py-2 rounded-lg text-sm font-medium hover:bg-slate-50">
+            Verwandtes: Monty Hall →
+        </a>
+        <a href="/raetsel" class="border border-slate-200 text-slate-600 px-5 py-2 rounded-lg text-sm font-medium hover:bg-slate-50">
+            Andere Rätsel
+        </a>
+    </div>
+</div>
