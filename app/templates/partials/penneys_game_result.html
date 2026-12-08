@@ -1,0 +1,77 @@
+<div class="bg-white border border-gray-200 rounded-2xl p-5 space-y-4">
+
+  <!-- Wahl & Konter -->
+  <div class="grid grid-cols-2 gap-3">
+    <div class="rounded-xl p-3 {% if winner == 'player' %}bg-emerald-50 border border-emerald-200{% else %}bg-gray-50 border border-gray-200{% endif %}">
+      <p class="text-xs uppercase font-semibold text-gray-500 mb-1">Du</p>
+      <p class="font-mono text-2xl font-bold tracking-widest {% if winner == 'player' %}text-emerald-700{% else %}text-gray-700{% endif %}">{{ player }}</p>
+    </div>
+    <div class="rounded-xl p-3 {% if winner == 'computer' %}bg-emerald-50 border border-emerald-200{% else %}bg-gray-50 border border-gray-200{% endif %}">
+      <p class="text-xs uppercase font-semibold text-gray-500 mb-1">Computer</p>
+      <p class="font-mono text-2xl font-bold tracking-widest {% if winner == 'computer' %}text-emerald-700{% else %}text-gray-700{% endif %}">{{ computer }}</p>
+    </div>
+  </div>
+
+  <!-- Würfe-Sequenz -->
+  <div>
+    <p class="text-xs uppercase font-semibold text-gray-500 mb-2">Verlauf ({{ flips|length }} Würfe)</p>
+    <div class="flex flex-wrap gap-1 font-mono text-sm">
+      {% for f in flips %}
+      {% set is_last_three = loop.index > flips|length - 3 and winner %}
+      <span class="w-7 h-7 flex items-center justify-center rounded font-bold
+        {% if is_last_three and winner == 'player' %}bg-emerald-200 text-emerald-900
+        {% elif is_last_three and winner == 'computer' %}bg-rose-200 text-rose-900
+        {% else %}bg-gray-100 text-gray-700{% endif %}">{{ f }}</span>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Ergebnis -->
+  {% if winner == 'player' %}
+  <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+    <p class="font-bold text-emerald-800">🎉 Du hast gewonnen!</p>
+    <p class="text-sm text-emerald-900 mt-1">
+      Glück gehabt – statistisch gewinnt der Computer mit <strong>{{ computer_win_rate }}%</strong>
+      gegen deine Wahl. Spiele noch einmal, du wirst meistens verlieren.
+    </p>
+  </div>
+  {% elif winner == 'computer' %}
+  <div class="bg-rose-50 border border-rose-200 rounded-xl p-4">
+    <p class="font-bold text-rose-800">🤖 Computer gewinnt.</p>
+    <p class="text-sm text-rose-900 mt-1">
+      Kein Zufall: Die Conway-Formel gibt dem Computer gegen deine Wahl
+      eine Gewinnwahrscheinlichkeit von <strong>{{ computer_win_rate }}%</strong>
+      (gegen deine <strong>{{ player_win_rate }}%</strong>).
+    </p>
+  </div>
+  {% else %}
+  <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
+    <p class="font-bold text-gray-800">Unentschieden (keine Folge in 200 Würfen)</p>
+    <p class="text-sm text-gray-700 mt-1">
+      Extrem selten. Spiel noch einmal – die Theorie sagt: Computer gewinnt
+      mit <strong>{{ computer_win_rate }}%</strong>.
+    </p>
+  </div>
+  {% endif %}
+
+  <!-- Erklärung -->
+  <div class="bg-indigo-50 rounded-xl p-4 text-sm text-indigo-900 leading-relaxed">
+    <p class="font-semibold mb-1">Warum diese Antwort?</p>
+    <p>
+      Deine Folge beginnt mit <code class="bg-white px-1 rounded">{{ player[0] }}</code>,
+      dann <code class="bg-white px-1 rounded">{{ player[1] }}</code>. Conway's Regel:
+      Nimm das Gegenteil vom zweiten Zeichen (<code class="bg-white px-1 rounded">{% if player[1] == 'K' %}Z{% else %}K{% endif %}</code>)
+      und hänge die ersten beiden deiner Folge dran:
+      <code class="bg-white px-1 rounded font-bold">{{ computer }}</code>.
+      Grund: Immer wenn kurz vor deiner Folge die Teilsequenz <code class="bg-white px-1 rounded">{{ player[0] }}{{ player[1] }}</code>
+      käme, hätte der Computer seine Folge schon vorher gesehen – mit genau einem Wurf Vorsprung.
+    </p>
+  </div>
+
+  <form hx-post="/raetsel/penneys-game/wahl" hx-target="#penney-result" hx-swap="innerHTML">
+    <input type="hidden" name="folge" value="{{ player }}">
+    <button type="submit" class="w-full bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-semibold py-2.5 px-6 rounded-xl transition-colors text-sm">
+      🔁 Nochmal spielen mit {{ player }}
+    </button>
+  </form>
+</div>

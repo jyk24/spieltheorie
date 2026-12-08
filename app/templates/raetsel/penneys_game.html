@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block title %}Penneys Münzspiel – Nicht-transitives Paradoxon{% endblock %}
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 py-8">
+
+  <!-- Header -->
+  <div class="mb-6">
+    <a href="/raetsel" class="text-sm text-gray-500 hover:text-gray-700">← Alle Rätsel</a>
+  </div>
+  <div class="flex items-center gap-3 mb-2">
+    <span class="text-4xl">🪙</span>
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-widest text-indigo-500">Nicht-transitives Spiel</p>
+      <h1 class="text-2xl font-bold text-gray-900">Penneys Münzspiel</h1>
+    </div>
+  </div>
+  <p class="text-gray-500 text-sm mb-8">Walter Penney · 1969 · Mittel · ~5 min</p>
+
+  <!-- Die Spielregeln -->
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+    <h2 class="font-bold text-gray-800 mb-4">Die Regeln</h2>
+    <ol class="list-decimal ml-5 space-y-2 text-sm text-gray-700">
+      <li>Du wählst zuerst eine Dreier-Folge aus <strong>K</strong> (Kopf) und <strong>Z</strong> (Zahl), z.B. <code class="bg-gray-100 px-1 rounded">KKZ</code>.</li>
+      <li>Der Computer sieht deine Wahl und wählt danach seine eigene Folge.</li>
+      <li>Es wird eine faire Münze geworfen, bis eine der beiden Folgen zum ersten Mal auftaucht.</li>
+      <li>Wer seine Folge zuerst sieht, gewinnt.</li>
+    </ol>
+    <div class="mt-4 bg-amber-50 rounded-lg p-3 text-sm text-amber-900">
+      💡 Scheint fair, oder? Du wählst zuerst, der Computer ist nur Reaktion. Der Haken: Egal was du wählst –
+      es gibt immer eine Antwortfolge, die mit Wahrscheinlichkeit zwischen <strong>2 : 1</strong> und
+      sogar <strong>7 : 1</strong> gewinnt. Das Spiel ist <strong>nicht transitiv</strong> – wie Schere-Stein-Papier
+      auf sieben Zutaten erweitert.
+    </div>
+  </div>
+
+  <!-- Spiele -->
+  <div class="bg-indigo-50 rounded-2xl p-6 mb-6">
+    <h2 class="font-bold text-gray-800 mb-4">Wähle deine Folge</h2>
+    <form hx-post="/raetsel/penneys-game/wahl" hx-target="#penney-result" hx-swap="innerHTML" class="space-y-3">
+      <div class="grid grid-cols-4 gap-2">
+        {% for s in ["KKK","KKZ","KZK","KZZ","ZKK","ZKZ","ZZK","ZZZ"] %}
+        <label class="cursor-pointer">
+          <input type="radio" name="folge" value="{{ s }}" class="peer sr-only" {% if loop.first %}checked{% endif %}>
+          <div class="bg-white rounded-xl p-3 text-center font-mono text-lg font-bold text-gray-700 border-2 border-transparent peer-checked:border-indigo-500 peer-checked:bg-indigo-100 peer-checked:text-indigo-800 hover:border-indigo-300 transition-colors">
+            {{ s }}
+          </div>
+        </label>
+        {% endfor %}
+      </div>
+      <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-xl transition-colors">
+        🎲 Einmal spielen
+      </button>
+    </form>
+    <div id="penney-result" class="mt-4"></div>
+  </div>
+
+  <!-- Die Conway-Formel -->
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+    <h2 class="font-bold text-gray-800 mb-3">Die Conway-Formel</h2>
+    <p class="text-sm text-gray-700 mb-3">
+      Mathematiker John Conway fand die optimale Antwort auf jede Dreier-Folge <code class="bg-gray-100 px-1 rounded">X₁ X₂ X₃</code>:
+    </p>
+    <div class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-4 text-center font-mono text-lg mb-3">
+      Antwort = <span class="text-indigo-700 font-bold">¬X₂</span> · <span class="text-indigo-700 font-bold">X₁</span> · <span class="text-indigo-700 font-bold">X₂</span>
+    </div>
+    <p class="text-sm text-gray-600 mb-2">
+      Also: Das Gegenteil des zweiten Zeichens, gefolgt von den ersten beiden Zeichen deiner Folge.
+    </p>
+    <div class="bg-gray-50 rounded-lg p-3 text-sm text-gray-700 space-y-1 font-mono">
+      <div>Du: <strong class="text-red-600">KKZ</strong> → Computer: <strong class="text-emerald-600">ZKK</strong> &nbsp;(gewinnt ≈ 67%)</div>
+      <div>Du: <strong class="text-red-600">ZKK</strong> → Computer: <strong class="text-emerald-600">ZZK</strong> &nbsp;(gewinnt ≈ 75%)</div>
+      <div>Du: <strong class="text-red-600">ZZK</strong> → Computer: <strong class="text-emerald-600">KZZ</strong> &nbsp;(gewinnt ≈ 67%)</div>
+      <div>Du: <strong class="text-red-600">KZZ</strong> → Computer: <strong class="text-emerald-600">KKZ</strong> &nbsp;(gewinnt ≈ 75%)</div>
+    </div>
+  </div>
+
+  <!-- Nicht-Transitivität -->
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+    <h2 class="font-bold text-gray-800 mb-3">Warum ist das paradox?</h2>
+    <p class="text-sm text-gray-700 leading-relaxed mb-3">
+      In normalen Spielen gilt: Wenn A besser ist als B und B besser ist als C, dann ist A auch besser als C.
+      Diese Eigenschaft heißt <strong>Transitivität</strong>.
+    </p>
+    <p class="text-sm text-gray-700 leading-relaxed mb-3">
+      Bei Penneys Spiel ist das <em>nicht</em> so. Die Beziehung „schlägt" bildet einen <strong>Kreis</strong>:
+    </p>
+    <div class="bg-indigo-50 rounded-xl p-4 text-center font-mono text-sm text-indigo-800 mb-3">
+      KKZ → ZKK → ZZK → KZZ → KKZ ...
+    </div>
+    <p class="text-sm text-gray-700 leading-relaxed">
+      Jede Folge schlägt die vorige – und keine ist „die beste". Genau wie bei Schere-Stein-Papier.
+      Der Trick: Wer zweitwählt, darf jede Folge schlagen. Wer zuerst wählt, ist chancenlos.
+    </p>
+  </div>
+
+  <!-- Intuition: warum KKK so schlecht ist -->
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+    <h2 class="font-bold text-gray-800 mb-3">Die Intuition: Warum KKK verliert</h2>
+    <p class="text-sm text-gray-700 leading-relaxed mb-3">
+      Wählst du <code class="bg-gray-100 px-1 rounded">KKK</code>, kontert der Computer mit
+      <code class="bg-gray-100 px-1 rounded">ZKK</code>. Jetzt denkst du:
+      Beide warten auf drei Würfe – sollte 50:50 sein?
+    </p>
+    <p class="text-sm text-gray-700 leading-relaxed mb-3">
+      Falsch. Deine Folge <code>KKK</code> kann nur gewinnen, wenn die ersten drei Würfe sofort KKK sind
+      (Chance 1/8). Verfehlst du das, musst du bei jedem Z „von vorn anfangen". Aber: bevor je ein drittes
+      K käme, kam davor meist ein Z – und <code>ZKK</code> ist dann exakt die Folge, die der Computer braucht.
+    </p>
+    <p class="text-sm text-gray-700 leading-relaxed">
+      Resultat: <code>ZKK</code> schlägt <code>KKK</code> mit Wahrscheinlichkeit <strong>7/8</strong>.
+      Das ist das größte Ungleichgewicht im ganzen Spiel.
+    </p>
+  </div>
+
+  <!-- Historischer Kontext -->
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+    <h2 class="font-bold text-gray-800 mb-3">Die Entdeckung</h2>
+    <p class="text-sm text-gray-700 leading-relaxed mb-3">
+      Walter Penney veröffentlichte das Spiel 1969 in <em>Journal of Recreational Mathematics</em>.
+      Es blieb eine Kuriosität, bis Martin Gardner es 1974 im <em>Scientific American</em> populär machte.
+    </p>
+    <p class="text-sm text-gray-700 leading-relaxed">
+      John Conway lieferte kurz darauf die elegante Formel für die optimale Antwort –
+      derselbe John Conway, der auch das „Spiel des Lebens" erfand. Das Prinzip gilt auch
+      für längere Folgen und für Würfel: Es gibt <strong>nicht-transitive Würfelsätze</strong>
+      (Efron-Würfel), wo A > B > C > D > A, jeweils mit Wahrscheinlichkeit 2/3.
+    </p>
+  </div>
+
+  <!-- Erkenntnis -->
+  <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 mb-8">
+    <h3 class="font-bold text-amber-800 mb-2">🧠 Erkenntnis</h3>
+    <p class="text-sm text-amber-900">
+      Fairness ist nicht intuitiv. „Du wählst zuerst" klingt wie ein Vorteil, ist aber ein fataler Nachteil.
+      In Verhandlungen und bei Investitionen gilt analog: Wer sich zuerst festlegen muss, verliert oft
+      Information an die Gegenseite. Timing schlägt Kalkül.
+    </p>
+  </div>
+
+  {% include "partials/raetsel_nav.html" ignore missing %}
+
+  <!-- Related -->
+  {% if related_puzzles %}
+  <div class="mb-6">
+    <h3 class="font-bold text-gray-800 mb-3">Ähnliche Rätsel</h3>
+    <div class="space-y-2">
+      {% for r in related_puzzles %}
+      <a href="/raetsel/{{ r.id }}" class="block bg-white rounded-xl p-3 border border-gray-100 hover:border-indigo-300 transition-colors">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">{{ r.icon }}</span>
+          <span class="font-semibold text-sm text-gray-800">{{ r.name }}</span>
+        </div>
+        {% if r.beschreibung %}<p class="text-xs text-gray-500 mt-1 line-clamp-2">{{ r.beschreibung }}</p>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Navigation -->
+  <div class="flex justify-between">
+    <a href="/raetsel" class="text-sm text-gray-500 hover:text-gray-700">← Alle Rätsel</a>
+    {% if next_puzzle %}
+    <a href="/raetsel/{{ next_puzzle.id }}" class="text-sm text-indigo-600 hover:text-indigo-800">
+      {{ next_puzzle.icon }} {{ next_puzzle.name }} →
+    </a>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

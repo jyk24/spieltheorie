@@ -631,6 +631,8 @@ RAETSEL_META = [
     {"id":"planungsfehlschluss","name":"Der Planungsfehlschluss","icon":"📅","beschreibung":"Studenten schätzten, wie lange ihre Abschlussarbeit dauert. Selbst der 'pessimistischste Fall' lag drastisch daneben. Kahneman & Tversky (1979): Warum wir systematisch zu optimistisch planen.","typ":"Kognitions-Experiment","schwierigkeit":"Einsteiger","dauer":"3 min","kategorie":"Kognition"},
     {"id":"attributionsfehler","name":"Fundamentaler Attributionsfehler","icon":"🎭","beschreibung":"Versuchspersonen schrieben pro-Castro-Aufsätze – zufällig zugewiesen. Trotzdem schlossen Leser auf die wahre Meinung der Autoren. Lee Ross (1977): Wir sehen Persönlichkeit statt Situation.","typ":"Psychologie-Experiment","schwierigkeit":"Einsteiger","dauer":"3 min","kategorie":"Psychologie"},
     {"id":"schlaeger-ball","name":"Schläger und Ball","icon":"⚾","beschreibung":"Ein Schläger und ein Ball kosten zusammen 1,10 €. Der Schläger kostet 1 € mehr als der Ball. Wie viel kostet der Ball?","typ":"Kognitionstest","schwierigkeit":"Einsteiger","dauer":"1 min","kategorie":"Kognition"},
+    # ── Spieltheorie-Paradoxa (neu) ─────────────────────────────────────────
+    {"id":"penneys-game","name":"Penneys Münzspiel","icon":"🪙","beschreibung":"Du wählst eine Dreier-Münzfolge (z.B. KZK). Der Computer wählt danach eine eigene. Dann wird geworfen, bis eine der beiden zuerst vorkommt. Egal was du wählst – der Computer findet eine Folge, die fast immer gewinnt. Nichttransitivität live.","typ":"Nicht-transitives Spiel","schwierigkeit":"Mittel","dauer":"5 min","kategorie":"Spieltheorie"},
 ]
 
 
@@ -4113,6 +4115,81 @@ def pawlow_hund_antwort(request: Request, antwort: str = Form(...)):
         request,
         "partials/pawlow_hund_result.html",
         {"antwort": antwort, "correct": correct},
+    )
+
+
+# ── Penneys Game – nicht-transitives Münzspiel ──────────────────────────────
+
+# Conway's Leading-Oracle: die beste Antwort auf X ist "nicht(X_2) + X_1 + X_2"
+# (also: invertierter zweiter Zug, gefolgt von den ersten beiden Zügen von X).
+# Siehe: https://en.wikipedia.org/wiki/Penney%27s_game
+def _penney_best_response(seq: str) -> str:
+    # seq is 3 chars of K/Z (Kopf/Zahl)
+    flip = {"K": "Z", "Z": "K"}
+    return flip[seq[1]] + seq[0] + seq[1]
+
+
+def _penney_simulate(player: str, computer: str, n_flips: int = 200, seed: int | None = None) -> dict:
+    rng = _random.Random(seed)
+    flips: list[str] = []
+    winner = None
+    for _ in range(n_flips):
+        flips.append(rng.choice(["K", "Z"]))
+        tail = "".join(flips[-3:])
+        if len(flips) >= 3 and tail == player:
+            winner = "player"
+            break
+        if len(flips) >= 3 and tail == computer:
+            winner = "computer"
+            break
+    return {"flips": flips, "winner": winner}
+
+
+def _penney_win_probability(player: str, computer: str, trials: int = 5000, seed: int = 42) -> float:
+    rng = _random.Random(seed)
+    computer_wins = 0
+    for _ in range(trials):
+        buf: list[str] = []
+        while True:
+            buf.append(rng.choice(["K", "Z"]))
+            tail = "".join(buf[-3:])
+            if len(buf) >= 3:
+                if tail == computer:
+                    computer_wins += 1
+                    break
+                if tail == player:
+                    break
+    return computer_wins / trials
+
+
+@router.get("/penneys-game", response_class=HTMLResponse)
+def penneys_game_page(request: Request):
+    ctx = {"active_page": "raetsel", **_nav_context("penneys-game")}
+    return templates.TemplateResponse(request, "raetsel/penneys_game.html", ctx)
+
+
+@router.post("/penneys-game/wahl", response_class=HTMLResponse)
+def penneys_game_wahl(request: Request, folge: str = Form(...)):
+    folge = folge.upper().strip()
+    if len(folge) != 3 or any(c not in "KZ" for c in folge):
+        raise HTTPException(status_code=400, detail="Folge muss aus genau 3 Zeichen K oder Z bestehen")
+
+    computer = _penney_best_response(folge)
+    seed = _random.randint(0, 10_000_000)
+    sim = _penney_simulate(folge, computer, seed=seed)
+    win_prob = _penney_win_probability(folge, computer)
+
+    return templates.TemplateResponse(
+        request,
+        "partials/penneys_game_result.html",
+        {
+            "player": folge,
+            "computer": computer,
+            "flips": sim["flips"],
+            "winner": sim["winner"],
+            "computer_win_rate": round(win_prob * 100, 1),
+            "player_win_rate": round((1 - win_prob) * 100, 1),
+        },
     )
 
 
