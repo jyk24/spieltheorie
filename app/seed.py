@@ -12,29 +12,42 @@ GAME_TYPES = ["gefangenendilemma", "ultimatum", "vertrauen", "verhandlung", "chi
 
 
 def seed_lessons(db: Session) -> None:
-    """Lektionen aus lektionen.json laden – fehlende Einträge werden ergänzt."""
+    """Lektionen aus lektionen.json laden – fehlende Einträge werden ergänzt.
+
+    Existierende Lektionen bleiben in Inhalt und Reihenfolge erhalten; nur das
+    Spiel-Link-Feld ``related_game`` wird mit der JSON-Quelle synchronisiert,
+    weil hier gelegentlich Slug-Korrekturen (z.B. stag_hunt → stag-hunt) nötig
+    werden, damit der Button "Jetzt ausprobieren" nicht ins Leere führt.
+    """
     with open(DATA_DIR / "lektionen.json", encoding="utf-8") as f:
         lessons = json.load(f)
 
-    existing_slugs = {slug for (slug,) in db.query(Lesson.slug).all()}
+    existing = {lesson.slug: lesson for lesson in db.query(Lesson).all()}
     added = 0
+    changed = 0
     for item in lessons:
-        if item["slug"] in existing_slugs:
+        slug = item["slug"]
+        json_related = item.get("related_game")
+        if slug in existing:
+            row = existing[slug]
+            if row.related_game != json_related:
+                row.related_game = json_related
+                changed += 1
             continue
         lesson = Lesson(
-            slug=item["slug"],
+            slug=slug,
             title=item["title"],
             category=item["category"],
             difficulty=item["difficulty"],
             content_md=item["content_md"],
             sources_json=json.dumps(item["sources"], ensure_ascii=False),
-            related_game=item.get("related_game"),
+            related_game=json_related,
             order_index=item["order_index"],
         )
         db.add(lesson)
         added += 1
 
-    if added:
+    if added or changed:
         db.commit()
 
 

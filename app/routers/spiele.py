@@ -467,6 +467,15 @@ GAME_META = [
         "konzept": "Trittbrettfahrer, Kollektivgut, soziale Normen",
     },
     {
+        "id": "knopf",
+        "name": "Der Knopf",
+        "icon": "🔴",
+        "beschreibung": "Rot oder Blau? Ein öffentliches Schwellenwert-Spiel in der Tradition von Tim Urban – deine Stimme zählt erst, wenn genug andere mitmachen.",
+        "schwierigkeit": "Fortgeschritten",
+        "runden": 6,
+        "konzept": "Dominante Strategien, Schwellenwert-Kollektivgut, Strategische Unsicherheit",
+    },
+    {
         "id": "beauty-contest",
         "name": "Schönheitswettbewerb",
         "icon": "🎯",

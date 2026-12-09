@@ -562,6 +562,7 @@ RAETSEL_META = [
     # ── Spieltheorie (neu) ───────────────────────────────────────────────────
     {"id":"matching-pennies","name":"Matching Pennies","icon":"🪙","beschreibung":"Zwei Spieler legen gleichzeitig eine Münze auf den Tisch. Einer gewinnt bei gleichen Seiten, der andere bei verschiedenen. Gibt es eine optimale Strategie?","typ":"Nullsummenspiel","schwierigkeit":"Einsteiger","dauer":"4 min","kategorie":"Spieltheorie"},
     {"id":"cake-cutting","name":"Cake Cutting","icon":"🎂","beschreibung":"Wie teilt man einen Kuchen zwischen zwei Personen fair auf, ohne eine Instanz als Schiedsrichter? Die Lösung ist so einfach wie elegant.","typ":"Fairness-Algorithmus","schwierigkeit":"Einsteiger","dauer":"3 min","kategorie":"Spieltheorie"},
+    {"id":"nicht-transitive-wuerfel","name":"Nicht-transitive Würfel","icon":"🎲","beschreibung":"Du suchst dir aus 4 Würfeln den besten aus – und verlierst trotzdem. Efrons Würfel bilden einen Zyklus: A schlägt B schlägt C schlägt D schlägt A. Rock-Paper-Scissors in Reinform.","typ":"Wahrscheinlichkeits-Paradox","schwierigkeit":"Mittel","dauer":"5 min","kategorie":"Spieltheorie"},
     # ── Statistik (neu) ──────────────────────────────────────────────────────
     {"id":"berkson","name":"Das Berkson-Paradoxon","icon":"🏥","beschreibung":"Im Krankenhaus scheinen Raucher seltener Lungenkrebs zu haben. Ein scheinbarer Widerspruch – erklärt durch verzerrte Stichproben.","typ":"Statistik-Paradox","schwierigkeit":"Mittel","dauer":"4 min","kategorie":"Statistik"},
     {"id":"p-hacking","name":"P-Hacking","icon":"🎰","beschreibung":"Ein Forscher testet 20 Hypothesen und findet eine mit p < 0,05. Ist das ein echter Befund? Die gefährlichste Methode der modernen Wissenschaft.","typ":"Wissenschaftsmethodik","schwierigkeit":"Mittel","dauer":"5 min","kategorie":"Statistik"},
@@ -4113,6 +4114,115 @@ def pawlow_hund_antwort(request: Request, antwort: str = Form(...)):
         request,
         "partials/pawlow_hund_result.html",
         {"antwort": antwort, "correct": correct},
+    )
+
+
+# ---------------------------------------------------------------------------
+# Nicht-transitive Würfel (Efrons Würfel)
+# ---------------------------------------------------------------------------
+
+# Efrons klassisches Beispiel: jeder Würfel schlägt den nächsten mit P = 2/3.
+# A → B → C → D → A (zyklisch).
+EFRON_DICE: dict[str, dict] = {
+    "A": {"faces": [4, 4, 4, 4, 0, 0], "color": "rose",    "schlaegt": "B"},
+    "B": {"faces": [3, 3, 3, 3, 3, 3], "color": "amber",   "schlaegt": "C"},
+    "C": {"faces": [6, 6, 2, 2, 2, 2], "color": "emerald", "schlaegt": "D"},
+    "D": {"faces": [5, 5, 5, 1, 1, 1], "color": "sky",     "schlaegt": "A"},
+}
+
+# Wer schlägt X? (Reverse Lookup – der Computer wählt diesen Würfel.)
+EFRON_COUNTERS: dict[str, str] = {v["schlaegt"]: k for k, v in EFRON_DICE.items()}
+
+
+def _efron_matchup(dice_a: str, dice_b: str) -> dict:
+    """Berechne exakte Gewinnwahrscheinlichkeiten für zwei Würfel."""
+    faces_a = EFRON_DICE[dice_a]["faces"]
+    faces_b = EFRON_DICE[dice_b]["faces"]
+    wins_a = draws = wins_b = 0
+    for fa in faces_a:
+        for fb in faces_b:
+            if fa > fb:
+                wins_a += 1
+            elif fa < fb:
+                wins_b += 1
+            else:
+                draws += 1
+    total = len(faces_a) * len(faces_b)
+    return {
+        "p_a": round(100 * wins_a / total, 1),
+        "p_draw": round(100 * draws / total, 1),
+        "p_b": round(100 * wins_b / total, 1),
+    }
+
+
+@router.get("/nicht-transitive-wuerfel", response_class=HTMLResponse)
+def nicht_transitive_wuerfel_page(request: Request):
+    return templates.TemplateResponse(
+        request,
+        "raetsel/nicht_transitive_wuerfel.html",
+        {"active_page": "raetsel", "dice": EFRON_DICE},
+    )
+
+
+@router.post("/nicht-transitive-wuerfel/result", response_class=HTMLResponse)
+def nicht_transitive_wuerfel_result(
+    request: Request,
+    choice: str = Form(...),  # "A" | "B" | "C" | "D"
+):
+    choice = choice.upper()
+    if choice not in EFRON_DICE:
+        raise HTTPException(status_code=400, detail="Unbekannter Würfel")
+
+    # Computer wählt immer den Würfel, der den Spieler-Würfel schlägt.
+    computer = EFRON_COUNTERS[choice]
+
+    # Simulation: 1000 Rollen, deterministisch per PRNG.
+    rng = _random.Random(42)  # stabile Darstellung
+    player_wins = computer_wins = draws = 0
+    rolls_preview: list[dict] = []
+    for i in range(1000):
+        p = rng.choice(EFRON_DICE[choice]["faces"])
+        c = rng.choice(EFRON_DICE[computer]["faces"])
+        if p > c:
+            player_wins += 1
+            outcome = "spieler"
+        elif c > p:
+            computer_wins += 1
+            outcome = "computer"
+        else:
+            draws += 1
+            outcome = "draw"
+        if i < 10:
+            rolls_preview.append({"spieler": p, "computer": c, "outcome": outcome})
+
+    exact = _efron_matchup(choice, computer)
+
+    # Vollständige Zyklus-Matrix für die Auflösung
+    cycle_matrix = []
+    cycle_order = ["A", "B", "C", "D"]
+    for d in cycle_order:
+        next_d = EFRON_DICE[d]["schlaegt"]
+        mu = _efron_matchup(d, next_d)
+        cycle_matrix.append({
+            "sieger": d, "verlierer": next_d,
+            "p_sieg": mu["p_a"], "p_draw": mu["p_draw"],
+        })
+
+    return templates.TemplateResponse(
+        request,
+        "partials/nicht_transitive_wuerfel_result.html",
+        {
+            "choice": choice,
+            "computer": computer,
+            "dice": EFRON_DICE,
+            "exact": exact,
+            "rolls_preview": rolls_preview,
+            "player_wins": player_wins,
+            "computer_wins": computer_wins,
+            "draws": draws,
+            "sim_total": 1000,
+            "cycle_matrix": cycle_matrix,
+        },
     )
 
 

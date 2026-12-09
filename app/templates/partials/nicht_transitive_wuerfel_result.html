@@ -1,0 +1,140 @@
+<div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6">
+
+    {% set player_color = dice[choice].color %}
+    {% set comp_color = dice[computer].color %}
+
+    <!-- Das Verdict -->
+    <div class="mb-5 p-4 rounded-xl bg-amber-50 border-2 border-amber-300">
+        <h3 class="text-xl font-bold text-amber-900 mb-1">Egal welchen Würfel du nimmst – der Computer schlägt dich mit ~67 %.</h3>
+        <p class="text-sm text-amber-800">
+            Du hast Würfel <strong>{{ choice }}</strong> gewählt. Daraufhin hat der Computer Würfel
+            <strong>{{ computer }}</strong> gewählt – weil {{ computer }} genau {{ choice }} zuverlässig schlägt.
+            Das ist kein Zufall: Es gibt keinen „besten" Würfel.
+        </p>
+    </div>
+
+    <!-- Exakte Wahrscheinlichkeiten -->
+    <div class="mb-5">
+        <h4 class="font-bold text-slate-800 mb-3">Exakte Wahrscheinlichkeiten ({{ choice }} vs. {{ computer }})</h4>
+        <div class="grid grid-cols-3 gap-3 mb-3">
+            <div class="bg-{{ player_color }}-50 border border-{{ player_color }}-200 rounded-lg p-3 text-center">
+                <div class="text-xs text-{{ player_color }}-700 font-medium mb-1">Du ({{ choice }}) gewinnst</div>
+                <div class="text-2xl font-black text-{{ player_color }}-800">{{ exact.p_b }}%</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-center">
+                <div class="text-xs text-slate-500 font-medium mb-1">Unentschieden</div>
+                <div class="text-2xl font-black text-slate-500">{{ exact.p_draw }}%</div>
+            </div>
+            <div class="bg-{{ comp_color }}-50 border-2 border-{{ comp_color }}-400 rounded-lg p-3 text-center">
+                <div class="text-xs text-{{ comp_color }}-700 font-medium mb-1">Computer ({{ computer }}) gewinnt 🏆</div>
+                <div class="text-2xl font-black text-{{ comp_color }}-800">{{ exact.p_a }}%</div>
+            </div>
+        </div>
+        <p class="text-xs text-slate-500">Berechnet über alle 36 möglichen Würfel-Kombinationen.</p>
+    </div>
+
+    <!-- Simulation -->
+    <div class="mb-5">
+        <h4 class="font-bold text-slate-800 mb-3">Simulation: {{ sim_total }} Würfe</h4>
+        <div class="grid grid-cols-3 gap-3 mb-3">
+            <div class="bg-{{ player_color }}-50 rounded-lg p-3 text-center">
+                <div class="text-xs text-{{ player_color }}-600 mb-1">Du</div>
+                <div class="text-xl font-black text-{{ player_color }}-800">{{ player_wins }}</div>
+            </div>
+            <div class="bg-slate-50 rounded-lg p-3 text-center">
+                <div class="text-xs text-slate-500 mb-1">Unentschieden</div>
+                <div class="text-xl font-black text-slate-500">{{ draws }}</div>
+            </div>
+            <div class="bg-{{ comp_color }}-50 rounded-lg p-3 text-center">
+                <div class="text-xs text-{{ comp_color }}-600 mb-1">Computer</div>
+                <div class="text-xl font-black text-{{ comp_color }}-800">{{ computer_wins }}</div>
+            </div>
+        </div>
+
+        <!-- Fortschrittsbalken -->
+        <div class="flex rounded-full overflow-hidden h-3 mb-3 bg-slate-100">
+            {% set total_decided = player_wins + computer_wins + draws %}
+            <div class="bg-{{ player_color }}-400" style="width: {{ 100 * player_wins / total_decided }}%"></div>
+            <div class="bg-slate-300" style="width: {{ 100 * draws / total_decided }}%"></div>
+            <div class="bg-{{ comp_color }}-500" style="width: {{ 100 * computer_wins / total_decided }}%"></div>
+        </div>
+
+        <details class="text-xs text-slate-500">
+            <summary class="cursor-pointer hover:text-slate-700">Die ersten 10 Würfe im Detail</summary>
+            <table class="w-full mt-2 font-mono">
+                <thead>
+                    <tr class="text-slate-400">
+                        <th class="text-left">#</th>
+                        <th>Du ({{ choice }})</th>
+                        <th>Computer ({{ computer }})</th>
+                        <th>Ergebnis</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in rolls_preview %}
+                    <tr>
+                        <td class="text-slate-400">{{ loop.index }}</td>
+                        <td class="text-center">{{ r.spieler }}</td>
+                        <td class="text-center">{{ r.computer }}</td>
+                        <td class="text-center">
+                            {% if r.outcome == 'spieler' %}
+                                <span class="text-{{ player_color }}-600">Du gewinnst</span>
+                            {% elif r.outcome == 'computer' %}
+                                <span class="text-{{ comp_color }}-700">Computer gewinnt</span>
+                            {% else %}
+                                <span class="text-slate-400">unentschieden</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </details>
+    </div>
+
+    <!-- Der Zyklus -->
+    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 mb-5">
+        <p class="font-semibold text-indigo-900 mb-2">Der vollständige Zyklus</p>
+        <div class="flex flex-wrap items-center gap-2 text-sm text-indigo-800 font-mono">
+            {% for row in cycle_matrix %}
+                <span class="bg-white border border-indigo-300 rounded-md px-2 py-1 font-bold">{{ row.sieger }}</span>
+                <span class="text-indigo-400">schlägt</span>
+                <span class="bg-white border border-indigo-300 rounded-md px-2 py-1 font-bold">{{ row.verlierer }}</span>
+                <span class="text-xs text-indigo-500">({{ row.p_sieg }}%)</span>
+                {% if not loop.last %}<span class="text-indigo-400">→</span>{% endif %}
+            {% endfor %}
+            <span class="text-indigo-400">→ zurück zu A</span>
+        </div>
+        <p class="text-xs text-indigo-600 mt-3">
+            „A besser als B, B besser als C, C besser als D, <strong>aber</strong> D besser als A."
+            Transitivität – eines der ältesten logischen Axiome – gilt bei diesen Würfeln nicht.
+        </p>
+    </div>
+
+    <!-- Erklärung -->
+    <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-4 text-sm text-amber-800">
+        <p class="font-semibold mb-2">Warum funktioniert das?</p>
+        <p class="mb-2">Jeder Würfel schlägt genau einen anderen besonders gut – weil er in <em>den entscheidenden Momenten</em> die richtigen Zahlen hat, nicht weil er im Durchschnitt stärker ist. Würfel B hat mit 3,0 denselben Durchschnitt wie D – und verliert dennoch gegen A, obwohl er gegen C gewinnt.</p>
+        <p class="text-xs">Das Prinzip: Der Durchschnitt (Erwartungswert) sagt nichts über paarweise Dominanz aus. Entscheidend ist die <em>Verteilung</em>, nicht der Mittelwert.</p>
+    </div>
+
+    <!-- Verbindung zu Spieltheorie -->
+    <div class="bg-violet-50 border border-violet-200 rounded-xl p-4 mb-5 text-sm text-violet-700">
+        <p class="font-semibold mb-1">Verbindung zu Spieltheorie & Entscheidung</p>
+        <p class="mb-1"><strong>Rock-Paper-Scissors</strong> hat dieselbe Struktur: keine beste Wahl, nur gute Antworten auf Entscheidungen des Gegners.</p>
+        <p class="mb-1"><strong>Condorcet-Paradoxon</strong> in der Wahltheorie: Wähler-Präferenzen können ebenso zyklisch sein – A schlägt B, B schlägt C, aber C schlägt A.</p>
+        <p><strong>Lektion:</strong> Wenn du zuerst wählst, lädst du den Gegner ein, dich zu kontern. In Verhandlungen, Preisstrategien und Markteintrittsspielen ist die <em>Reihenfolge</em> oft wichtiger als die Qualität der Optionen.</p>
+    </div>
+
+    <div class="flex flex-wrap gap-3">
+        <a href="/raetsel/nicht-transitive-wuerfel" class="bg-indigo-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700">
+            Anderen Würfel wählen
+        </a>
+        <a href="/raetsel/condorcet" class="border border-violet-200 text-violet-700 px-5 py-2 rounded-lg text-sm font-medium hover:bg-violet-50">
+            → Condorcet-Paradoxon
+        </a>
+        <a href="/spiele/rps" class="border border-slate-200 text-slate-600 px-5 py-2 rounded-lg text-sm font-medium hover:bg-slate-50">
+            → Rock-Paper-Scissors spielen
+        </a>
+    </div>
+</div>

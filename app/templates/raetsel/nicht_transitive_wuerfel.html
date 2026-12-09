@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Nicht-transitive Würfel – VerhandlungsTrainer{% endblock %}
+{% block meta_description %}<meta name="description" content="Efrons Würfel: Wähle den stärksten – und verliere trotzdem. Das Paradoxon der nicht-transitiven Dominanz interaktiv erleben.">{% endblock %}
+{% block content %}
+
+<div class="max-w-2xl mx-auto">
+    <div class="mb-6">
+        <a href="/raetsel" class="text-sm text-slate-400 hover:text-indigo-600">← Alle Rätsel</a>
+        <h1 class="text-3xl font-bold text-slate-800 mt-2">🎲 Nicht-transitive Würfel</h1>
+        <p class="text-slate-500 mt-1">Wähle einen Würfel – der Computer wählt danach. Wer gewinnt?</p>
+    </div>
+
+    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-5 mb-6 text-sm text-indigo-800">
+        <p class="font-semibold mb-2">📜 Die Spielregel</p>
+        <p class="mb-2">Vor dir liegen vier Würfel mit ungewöhnlicher Beschriftung. <strong>Du wählst zuerst</strong>, danach wählt der Computer einen der verbleibenden drei. Beide würfeln – die höhere Zahl gewinnt. Wir wiederholen das 1000-mal.</p>
+        <p class="mb-2">Dein Vorteil: Du kannst dir den <em>stärksten</em> Würfel aussuchen.</p>
+        <p class="font-semibold">Oder etwa nicht?</p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6" id="spiel-area">
+        <p class="font-semibold text-slate-800 mb-1">Wähle deinen Würfel</p>
+        <p class="text-sm text-slate-500 mb-5">Die Zahlen sind die sechs Seiten des jeweiligen Würfels.</p>
+
+        <form id="dice-form" class="grid grid-cols-2 gap-4">
+            {% for dice_id, dice_info in dice.items() %}
+            {% set farbe = dice_info.color %}
+            <button type="button"
+                    hx-post="/raetsel/nicht-transitive-wuerfel/result"
+                    hx-target="#spiel-area"
+                    hx-swap="innerHTML"
+                    hx-vals='{"choice": "{{ dice_id }}"}'
+                    class="p-5 rounded-xl border-2 border-{{ farbe }}-200 bg-{{ farbe }}-50 hover:border-{{ farbe }}-400 hover:bg-{{ farbe }}-100 transition-all text-left">
+                <div class="flex items-baseline justify-between mb-2">
+                    <span class="text-3xl font-black text-{{ farbe }}-800">{{ dice_id }}</span>
+                    <span class="text-3xl">🎲</span>
+                </div>
+                <div class="flex flex-wrap gap-1 mb-2">
+                    {% for face in dice_info.faces %}
+                    <span class="bg-white border border-{{ farbe }}-200 text-{{ farbe }}-800 text-sm font-mono font-bold rounded-md w-8 h-8 flex items-center justify-center">{{ face }}</span>
+                    {% endfor %}
+                </div>
+                {% set durchschnitt = (dice_info.faces | sum) / (dice_info.faces | length) %}
+                <div class="text-xs text-{{ farbe }}-600">
+                    Durchschnitt: {{ "%.2f"|format(durchschnitt) }}
+                </div>
+            </button>
+            {% endfor %}
+        </form>
+
+        <div class="mt-5 text-xs text-slate-400">
+            Tipp: Betrachte die Durchschnittswerte genau – sie verraten noch nicht alles.
+        </div>
+    </div>
+
+    <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 mt-6 text-xs text-slate-500">
+        <p class="font-semibold mb-1">Quelle</p>
+        <p>Bradley Efron (Stanford), ca. 1970. Popularisiert u.&nbsp;a. durch Martin Gardner in <em>Scientific American</em>. Varianten: Oskar van Deventer (5 Würfel), Grime-Würfel mit Doppel-Zyklus.</p>
+    </div>
+</div>
+
+{% endblock %}
