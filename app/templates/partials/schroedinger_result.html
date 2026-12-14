@@ -1,0 +1,33 @@
+{% if outcome == "lebendig" %}
+<div class="bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-2xl p-8 mb-4 border-2 border-emerald-300">
+  <div class="text-6xl mb-2">😺</div>
+  <div class="text-lg font-bold text-emerald-800">Die Katze lebt!</div>
+  <div class="text-xs text-emerald-600 mt-1">Das Atom ist (noch) nicht zerfallen.</div>
+</div>
+{% else %}
+<div class="bg-gradient-to-br from-slate-200 to-slate-300 rounded-2xl p-8 mb-4 border-2 border-slate-400">
+  <div class="text-6xl mb-2">💀</div>
+  <div class="text-lg font-bold text-slate-700">Die Katze ist tot.</div>
+  <div class="text-xs text-slate-500 mt-1">Das Atom ist zerfallen, das Gift wurde freigesetzt.</div>
+</div>
+{% endif %}
+
+<div class="text-xs text-gray-500 italic mb-3">
+  Wiederhole die Messung mehrmals – im Mittel 50 % der Fälle lebt die Katze.
+</div>
+
+<div class="space-y-2">
+  <button hx-post="/raetsel/schroedinger-katze/box_oeffnen"
+          hx-target="#schroedinger-box"
+          hx-swap="innerHTML"
+          class="w-full bg-violet-600 hover:bg-violet-700 text-white font-semibold py-2 px-4 rounded-xl transition-colors text-sm">
+    🔄 Nochmal messen
+  </button>
+</div>
+
+<div class="mt-4 p-3 bg-slate-50 rounded-lg text-xs text-slate-600 border border-slate-200">
+  <strong class="block mb-1 text-slate-700">Der Clou:</strong>
+  Unabhängig davon, welche Interpretation du bevorzugst – <em>vor</em> dem Öffnen war die Katze
+  in einem Zustand, den du nicht als klassisch "lebendig" oder klassisch "tot" beschreiben kannst.
+  Nach der Messung erlebst du nur einen Zweig.
+</div>

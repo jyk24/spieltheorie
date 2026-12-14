@@ -550,7 +550,7 @@ RAETSEL_META = [
     {"id":"ziegenproblem-2","name":"Ziegenproblem 2.0","icon":"🚪","beschreibung":"Das Monty-Hall-Problem mit n Türen: Bei 100 Türen öffnet der Moderator 98. Lohnt sich der Wechsel noch mehr? Die Mathematik überrascht erneut.","typ":"Wahrscheinlichkeits-Paradox","schwierigkeit":"Mittel","dauer":"4 min","kategorie":"Mathematik"},
     {"id":"polyeder-check","name":"Polyeder & Euler-Formel","icon":"💠","beschreibung":"Ecken minus Kanten plus Flächen = 2. Diese Formel gilt für jeden konvexen Polyeder. Euler entdeckte sie 1750 – und sie ist bis heute grundlegend.","typ":"Geometrie","schwierigkeit":"Einsteiger","dauer":"3 min","kategorie":"Mathematik"},
     # ── Physik (neu) ──────────────────────────────────────────────────────────
-    {"id":"schroedinger-katze","name":"Schrödingers Katze","icon":"🐱","beschreibung":"Eine Katze, eine radioaktive Substanz, ein Giftbehälter – und die seltsamste Frage der Physik: Ist die Katze tot oder lebendig, bevor du nachschaust?","typ":"Quantenmechanik","schwierigkeit":"Mittel","dauer":"5 min","kategorie":"Physik"},
+    {"id":"schroedinger-katze","name":"Schrödingers Katze","icon":"🐱","beschreibung":"Eine Katze, ein Zerfallsatom, eine Giftampulle. Vor dem Öffnen der Box: lebendig UND tot zugleich? Erwin Schrödinger entwarf 1935 das berühmteste Gedankenexperiment der Physik – als Spott über die Kopenhagener Deutung. Vier Interpretationen zur Auswahl.","typ":"Quantenphysik-Paradox","schwierigkeit":"Mittel","dauer":"6 min","kategorie":"Physik"},
     {"id":"maxwells-daemon","name":"Maxwells Dämon","icon":"😈","beschreibung":"Ein winziges Wesen sortiert schnelle und langsame Moleküle – und scheint damit den zweiten Hauptsatz der Thermodynamik zu verletzen. Wie ist das möglich?","typ":"Thermodynamik","schwierigkeit":"Fortgeschritten","dauer":"5 min","kategorie":"Physik"},
     {"id":"zwillingsparadoxon","name":"Das Zwillingsparadoxon","icon":"👯","beschreibung":"Ein Zwilling reist mit 99% Lichtgeschwindigkeit ins All und kehrt zurück. Wer ist älter? Und warum ist das kein echtes Paradoxon?","typ":"Relativitätstheorie","schwierigkeit":"Mittel","dauer":"5 min","kategorie":"Physik"},
     {"id":"doppelspalt","name":"Das Doppelspaltexperiment","icon":"🔬","beschreibung":"Elektronen erzeugen ein Interferenzmuster – wie Wellen. Aber sobald man misst, welchen Spalt sie passieren, verhält sich alles anders. Warum?","typ":"Quantenphysik","schwierigkeit":"Fortgeschritten","dauer":"5 min","kategorie":"Physik"},
@@ -4113,6 +4113,98 @@ def pawlow_hund_antwort(request: Request, antwort: str = Form(...)):
         request,
         "partials/pawlow_hund_result.html",
         {"antwort": antwort, "correct": correct},
+    )
+
+
+# ---------------------------------------------------------------------------
+# Schrödingers Katze – Quantenmechanik-Paradoxon
+# ---------------------------------------------------------------------------
+
+@router.get("/schroedinger-katze", response_class=HTMLResponse)
+def schroedinger_page(request: Request):
+    return templates.TemplateResponse(
+        request, "raetsel/schroedinger.html", {"active_page": "raetsel"}
+    )
+
+
+@router.post("/schroedinger-katze/box_oeffnen", response_class=HTMLResponse)
+def schroedinger_box_oeffnen(request: Request):
+    """Simuliert die Messung. 50/50 lebendig oder tot – mit Reflexion."""
+    outcome = _random.choice(["lebendig", "tot"])
+    return templates.TemplateResponse(
+        request,
+        "partials/schroedinger_result.html",
+        {"outcome": outcome},
+    )
+
+
+@router.post("/schroedinger-katze/interpretation", response_class=HTMLResponse)
+def schroedinger_interpretation(request: Request, deutung: str = Form(...)):
+    beschreibungen = {
+        "kopenhagen": {
+            "name": "Kopenhagener Deutung",
+            "vertreter": "Niels Bohr, Werner Heisenberg (1927)",
+            "icon": "🏰",
+            "kern": (
+                "Die Katze existiert in Superposition (lebendig UND tot), bis "
+                "gemessen wird. Erst die Messung lässt die Wellenfunktion "
+                "'kollabieren' auf einen eindeutigen Zustand. Was vor der "
+                "Messung passiert, ist physikalisch nicht sinnvoll zu fragen."
+            ),
+            "kritik": (
+                "Wann genau ist eine 'Messung'? Reicht ein Geigerzähler? "
+                "Ein Gerät? Ein Bewusstsein? – Die Grenze bleibt unscharf."
+            ),
+        },
+        "viele-welten": {
+            "name": "Viele-Welten-Interpretation",
+            "vertreter": "Hugh Everett III (1957)",
+            "icon": "🌌",
+            "kern": (
+                "Kein Kollaps: Mit jeder Messung spaltet sich das Universum. "
+                "In einem Zweig lebt die Katze, im anderen ist sie tot. "
+                "Beide Welten sind gleichermaßen real – wir erleben nur eine."
+            ),
+            "kritik": (
+                "Unendlich viele parallele Welten pro Quantenereignis – "
+                "sparsam ist das nicht. Außerdem: Wie entstehen Wahrscheinlichkeiten?"
+            ),
+        },
+        "dekohaerenz": {
+            "name": "Dekohärenz-Theorie",
+            "vertreter": "H. Dieter Zeh (1970), Wojciech Zurek",
+            "icon": "🌊",
+            "kern": (
+                "Makroskopische Objekte (wie eine Katze) sind ständig in Wechselwirkung "
+                "mit der Umgebung. Diese ununterbrochene Wechselwirkung zerstört die "
+                "Superposition fast augenblicklich – ganz ohne bewussten Beobachter. "
+                "Die Katze ist nie wirklich in Superposition."
+            ),
+            "kritik": (
+                "Erklärt, warum wir keine Superposition sehen, aber nicht, "
+                "warum ein bestimmtes Ergebnis realisiert wird."
+            ),
+        },
+        "pilotwelle": {
+            "name": "De-Broglie-Bohm (Pilotwellen-Theorie)",
+            "vertreter": "Louis de Broglie (1927), David Bohm (1952)",
+            "icon": "🎯",
+            "kern": (
+                "Teilchen haben immer definierte Positionen – geführt von einer "
+                "'Pilotwelle'. Die Katze ist zu jedem Zeitpunkt entweder lebendig "
+                "oder tot, wir wissen es nur nicht. Deterministisch, aber nicht-lokal."
+            ),
+            "kritik": (
+                "Unter Physikern wenig populär – nicht-lokale Wechselwirkungen "
+                "scheinen Einsteins Relativitätstheorie zu widersprechen."
+            ),
+        },
+    }
+    info = beschreibungen.get(deutung, beschreibungen["kopenhagen"])
+    return templates.TemplateResponse(
+        request,
+        "partials/schroedinger_interpretation.html",
+        {"info": info},
     )
 
 

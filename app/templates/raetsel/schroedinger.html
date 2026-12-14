@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% block title %}Schrödingers Katze – Quantensuperposition{% endblock %}
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 py-8">
+
+  <!-- Header -->
+  <div class="mb-6">
+    <a href="/raetsel" class="text-sm text-gray-500 hover:text-gray-700">← Alle Rätsel</a>
+  </div>
+  <div class="flex items-center gap-3 mb-2">
+    <span class="text-4xl">🐱</span>
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-widest text-violet-500">Quantenphysik-Paradox</p>
+      <h1 class="text-2xl font-bold text-gray-900">Schrödingers Katze</h1>
+    </div>
+  </div>
+  <p class="text-gray-500 text-sm mb-8">Erwin Schrödinger · 1935 · Mittel · ~6 min</p>
+
+  <!-- Der Aufbau -->
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+    <h2 class="font-bold text-gray-800 mb-4">Das Gedankenexperiment</h2>
+    <p class="text-sm text-gray-600 leading-relaxed mb-4">
+      Eine Katze sitzt in einer geschlossenen, isolierten Stahlkammer. Darin befindet sich
+      ein <strong>radioaktives Atom</strong>, das mit 50&nbsp;%&nbsp;Wahrscheinlichkeit innerhalb einer Stunde zerfällt.
+      Bei einem Zerfall löst ein Geigerzähler einen Mechanismus aus, der eine Giftampulle zerschlägt – die Katze stirbt.
+    </p>
+
+    <div class="grid grid-cols-5 gap-2 items-center bg-slate-50 rounded-xl p-4 text-xs text-center">
+      <div>
+        <div class="text-3xl">⚛️</div>
+        <div class="text-gray-600 mt-1">Atom</div>
+        <div class="text-gray-400">50% Zerfall</div>
+      </div>
+      <div class="text-xl text-slate-400">→</div>
+      <div>
+        <div class="text-3xl">📟</div>
+        <div class="text-gray-600 mt-1">Geigerzähler</div>
+      </div>
+      <div class="text-xl text-slate-400">→</div>
+      <div>
+        <div class="text-3xl">🧪</div>
+        <div class="text-gray-600 mt-1">Giftampulle</div>
+      </div>
+    </div>
+
+    <div class="mt-5 p-4 bg-violet-50 rounded-xl text-sm text-violet-900 border border-violet-200">
+      <strong class="block mb-1">Die paradoxe Konsequenz:</strong>
+      Weil das Atom quantenmechanisch in einer <em>Superposition</em> aus "zerfallen" und "nicht zerfallen" existiert,
+      müsste die Katze – solange niemand nachschaut – ebenfalls in einer Superposition aus <strong>lebendig UND tot</strong> sein.
+    </div>
+  </div>
+
+  <!-- Interaktiv: Box öffnen -->
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+    <h2 class="font-bold text-gray-800 mb-3">Öffne die Box</h2>
+    <p class="text-sm text-gray-600 mb-4">Eine Stunde ist vergangen. Was passiert, wenn du misst?</p>
+
+    <div id="schroedinger-box" class="text-center">
+      <div class="bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl p-8 mb-4 relative overflow-hidden">
+        <div class="text-6xl mb-2">📦</div>
+        <div class="text-sm text-slate-500 italic">? · ? · ?</div>
+        <div class="text-xs text-slate-400 mt-1">Zustand vor der Messung</div>
+      </div>
+      <button hx-post="/raetsel/schroedinger-katze/box_oeffnen"
+              hx-target="#schroedinger-box"
+              hx-swap="innerHTML"
+              class="bg-violet-600 hover:bg-violet-700 text-white font-semibold py-3 px-6 rounded-xl transition-colors">
+        🔓 Box öffnen (messen)
+      </button>
+    </div>
+  </div>
+
+  <!-- Vier Interpretationen -->
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+    <h2 class="font-bold text-gray-800 mb-2">Was meinst du wirklich?</h2>
+    <p class="text-sm text-gray-600 mb-4">
+      Vier große Deutungen der Quantenmechanik geben vier verschiedene Antworten.
+      Welche passt für dich am besten – und warum?
+    </p>
+
+    <form hx-post="/raetsel/schroedinger-katze/interpretation"
+          hx-target="#interpretation-result"
+          hx-swap="innerHTML"
+          class="space-y-2">
+      <label class="flex items-start gap-3 cursor-pointer bg-slate-50 rounded-xl p-3 border border-transparent hover:border-violet-300 transition-colors">
+        <input type="radio" name="deutung" value="kopenhagen" class="mt-1 text-violet-600" required>
+        <div>
+          <div class="text-sm font-semibold text-gray-800">🏰 Kopenhagener Deutung</div>
+          <div class="text-xs text-gray-500">Die Katze ist in Superposition – bis zur Messung.</div>
+        </div>
+      </label>
+      <label class="flex items-start gap-3 cursor-pointer bg-slate-50 rounded-xl p-3 border border-transparent hover:border-violet-300 transition-colors">
+        <input type="radio" name="deutung" value="viele-welten" class="mt-1 text-violet-600">
+        <div>
+          <div class="text-sm font-semibold text-gray-800">🌌 Viele-Welten</div>
+          <div class="text-xs text-gray-500">Das Universum spaltet sich in zwei Zweige.</div>
+        </div>
+      </label>
+      <label class="flex items-start gap-3 cursor-pointer bg-slate-50 rounded-xl p-3 border border-transparent hover:border-violet-300 transition-colors">
+        <input type="radio" name="deutung" value="dekohaerenz" class="mt-1 text-violet-600">
+        <div>
+          <div class="text-sm font-semibold text-gray-800">🌊 Dekohärenz</div>
+          <div class="text-xs text-gray-500">Umgebung "misst" ständig – keine echte Superposition im Makrobereich.</div>
+        </div>
+      </label>
+      <label class="flex items-start gap-3 cursor-pointer bg-slate-50 rounded-xl p-3 border border-transparent hover:border-violet-300 transition-colors">
+        <input type="radio" name="deutung" value="pilotwelle" class="mt-1 text-violet-600">
+        <div>
+          <div class="text-sm font-semibold text-gray-800">🎯 Pilotwelle (Bohm)</div>
+          <div class="text-xs text-gray-500">Katze ist zu jedem Zeitpunkt entweder tot oder lebendig.</div>
+        </div>
+      </label>
+      <button type="submit"
+              class="w-full mt-2 bg-violet-600 hover:bg-violet-700 text-white font-semibold py-3 px-6 rounded-xl transition-colors">
+        Deutung erkunden
+      </button>
+    </form>
+    <div id="interpretation-result" class="mt-5"></div>
+  </div>
+
+  <!-- Historischer Kontext -->
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+    <h2 class="font-bold text-gray-800 mb-3">Der historische Zusammenhang</h2>
+    <p class="text-sm text-gray-600 leading-relaxed mb-3">
+      Erwin Schrödinger entwarf das Gedankenexperiment 1935 in einem Brief an Albert Einstein –
+      als <strong>Spott</strong>, nicht als Beschreibung. Er fand es absurd, dass die Kopenhagener Deutung
+      Superposition logisch ins Makroskopische übertragen muss.
+    </p>
+    <p class="text-sm text-gray-600 leading-relaxed mb-3">
+      Einsteins berühmte Reaktion: <em>"Der Alte würfelt nicht."</em> Beide hielten die Quantenmechanik
+      für unvollständig. Niels Bohr widersprach: Die Theorie sei korrekt, aber unsere Intuition versage.
+    </p>
+    <p class="text-sm text-amber-700 bg-amber-50 rounded-lg p-3 border border-amber-200">
+      💡 Pointe: Schrödinger wollte die Theorie widerlegen – heute ist sein Katzen-Bild das bekannteste
+      Symbol genau dieser Theorie.
+    </p>
+  </div>
+
+  <!-- Moderne Experimente -->
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+    <h2 class="font-bold text-gray-800 mb-3">Katzen im Labor – echte Experimente</h2>
+    <div class="space-y-3 text-sm">
+      <div class="flex gap-3">
+        <span class="text-xl flex-shrink-0">⚛️</span>
+        <div>
+          <p class="font-semibold text-gray-800">Einzelne Atome in Superposition</p>
+          <p class="text-gray-600">Seit 1996 (Monroe et al.) lassen sich Ionen tatsächlich in Superposition zweier Orte halten – millisekundenlang.</p>
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-xl flex-shrink-0">💎</span>
+        <div>
+          <p class="font-semibold text-gray-800">Makroskopische Schwingung in Superposition</p>
+          <p class="text-gray-600">O'Connell et al. (2010): Ein kleiner Siliziumstreifen (∼30 µm) wurde in zwei Schwingungszuständen gleichzeitig gehalten – das größte "Schrödinger-Objekt" bislang.</p>
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-xl flex-shrink-0">🧬</span>
+        <div>
+          <p class="font-semibold text-gray-800">Moleküle mit 2000 Atomen</p>
+          <p class="text-gray-600">Fein et al. (2019): Doppelspalt-Interferenz mit Molekülen aus ∼2000 Atomen. Je größer das Objekt, desto schneller zerstört Dekohärenz die Superposition.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Verbindung zum Beobachtereffekt -->
+  <div class="bg-indigo-50 rounded-2xl p-6 mb-6 border border-indigo-200">
+    <h2 class="font-bold text-indigo-900 mb-3">💡 Vertiefung</h2>
+    <p class="text-sm text-indigo-800 leading-relaxed">
+      Das Katzen-Paradox ist eine Zuspitzung des <strong>Beobachtereffekts</strong>: Messung beeinflusst Zustand.
+      Doch die große offene Frage lautet: Was <em>ist</em> eine Messung?
+      Reicht ein Geigerzähler? Ein Computer? Oder braucht es ein Bewusstsein?
+      Diese Frage wurde nie eindeutig beantwortet – sie ist das Herzstück der Quanten-Philosophie.
+    </p>
+  </div>
+
+  <!-- Navigation -->
+  <div class="flex justify-between">
+    <a href="/raetsel" class="text-sm text-gray-500 hover:text-gray-700">← Alle Rätsel</a>
+    <a href="/raetsel/doppelspalt" class="text-sm text-violet-600 hover:text-violet-800">Doppelspaltexperiment →</a>
+  </div>
+
+</div>
+{% endblock %}
