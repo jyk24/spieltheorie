@@ -12,29 +12,38 @@ GAME_TYPES = ["gefangenendilemma", "ultimatum", "vertrauen", "verhandlung", "chi
 
 
 def seed_lessons(db: Session) -> None:
-    """Lektionen aus lektionen.json laden – fehlende Einträge werden ergänzt."""
+    """Lektionen aus lektionen.json laden – fehlende Einträge werden ergänzt
+    und das Feld ``related_game`` bestehender Einträge auf den aktuellen Wert
+    gezogen, damit korrigierte Spiel-Slugs (z. B. ``stag-hunt``) auch in
+    bereits bestehenden Datenbanken wirksam werden."""
     with open(DATA_DIR / "lektionen.json", encoding="utf-8") as f:
         lessons = json.load(f)
 
-    existing_slugs = {slug for (slug,) in db.query(Lesson.slug).all()}
-    added = 0
+    existing = {l.slug: l for l in db.query(Lesson).all()}
+    changed = False
     for item in lessons:
-        if item["slug"] in existing_slugs:
+        slug = item["slug"]
+        new_related = item.get("related_game")
+        if slug in existing:
+            lesson = existing[slug]
+            if lesson.related_game != new_related:
+                lesson.related_game = new_related
+                changed = True
             continue
         lesson = Lesson(
-            slug=item["slug"],
+            slug=slug,
             title=item["title"],
             category=item["category"],
             difficulty=item["difficulty"],
             content_md=item["content_md"],
             sources_json=json.dumps(item["sources"], ensure_ascii=False),
-            related_game=item.get("related_game"),
+            related_game=new_related,
             order_index=item["order_index"],
         )
         db.add(lesson)
-        added += 1
+        changed = True
 
-    if added:
+    if changed:
         db.commit()
 
 

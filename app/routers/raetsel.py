@@ -478,6 +478,16 @@ RAETSEL_META = [
         "kategorie": "Logik",
     },
     {
+        "id": "sorites",
+        "name": "Das Sorites-Paradoxon",
+        "icon": "🌾",
+        "beschreibung": "10 000 Körner sind ein Haufen. Wenn du eines entfernst: immer noch ein Haufen. Und wieder eines. Und wieder. Wo verliert ein Haufen seine Haufenhaftigkeit? Eine antike Frage, die jede präzise Logik ins Wanken bringt.",
+        "typ": "Logik-Paradox",
+        "schwierigkeit": "Einsteiger",
+        "dauer": "4 min",
+        "kategorie": "Logik",
+    },
+    {
         "id": "informationskaskade",
         "name": "Informationskaskade",
         "icon": "🫧",
@@ -2894,6 +2904,23 @@ GENERIC_PUZZLES: dict = {
         "erklaerung": "<p>Würfel: 8−12+6 = 2. Tetraeder: 4−6+4 = 2. Ikosaeder: 12−30+20 = 2. Euler (1750): Für jeden konvexen Polyeder gilt E − K + F = 2. Die Zahl 2 ist die Euler-Charakteristik der Sphäre.</p>",
         "kontext": "<p>Die Formel versagt bei Polyedern mit Löchern (Torus: E−K+F = 0). Euler-Charakteristik ist ein topologisches Invariant — sie ändert sich nicht beim Biegen, nur beim Schneiden oder Kleben.</p>",
         "erkenntnis": "Hinter der Vielfalt der Formen steckt eine einzige Zahl. Invarianten sind das Werkzeug, mit dem Mathematik Chaos in Ordnung verwandelt.",
+    },
+    "sorites": {
+        "id": "sorites", "name": "Das Sorites-Paradoxon", "icon": "🌾",
+        "farbe": "amber", "kategorie": "Logik",
+        "schwierigkeit": "Einsteiger", "dauer": "4 min",
+        "setup": "Vor dir liegt ein Haufen aus 10 000 Weizenkörnern — unstrittig ein Haufen. Du entfernst ein Korn: immer noch ein Haufen. Noch eines: immer noch. Wenn <em>n</em> Körner einen Haufen bilden, dann auch <em>n − 1</em>. Durch Induktion folgt: Auch 1 Korn (oder 0) wäre ein Haufen — absurd.",
+        "frage": "Welche Lösung des Paradoxons wird in der modernen Logik am ernsthaftesten diskutiert?",
+        "optionen": [
+            {"text": "Es gibt eine scharfe, aber unbekannte Grenze (Epistemizismus)", "hinweis": "Williamson (1994): Die Grenze existiert — wir kennen sie nur nicht"},
+            {"text": "Jede Prämisse ist exakt wahr — die Folgerung bleibt falsch", "hinweis": "Widerspricht klassischer Logik"},
+            {"text": "Das Prädikat 'Haufen' ist einfach bedeutungslos", "hinweis": "Zu radikal — Sprache funktioniert trotzdem"},
+            {"text": "Beim 3 821. Korn kippt es definitiv", "hinweis": "Willkürliche Grenzziehung"},
+        ],
+        "loesung_text": "Keine der klassischen Antworten überzeugt restlos — darum ist das Problem so hartnäckig.",
+        "erklaerung": "<p>Die Standardantworten in der zeitgenössischen Philosophie:</p><ul class=\"list-disc ml-5 space-y-1 text-sm\"><li><strong>Epistemizismus</strong> (Williamson): Es gibt eine exakte Schwelle (z.&nbsp;B. zwischen 1 847 und 1 846 Körnern), aber sie ist prinzipiell unerkennbar. Das Prädikat ist scharf, unser Wissen darüber nicht.</li><li><strong>Fuzzy-Logik</strong> (Zadeh, 1965): Ein Satz hat nicht nur die Werte wahr/falsch, sondern einen Wahrheitsgrad zwischen 0 und 1. &bdquo;Haufen&ldquo; wird graduell &bdquo;weniger wahr&ldquo; mit jedem Korn.</li><li><strong>Supervaluationismus</strong> (Fine): Jede präzise Grenze wäre erlaubt — nur Sätze, die unter <em>jeder</em> möglichen Grenzziehung wahr sind, zählen als wahr (super-true).</li><li><strong>Kontextualismus</strong>: Was als &bdquo;Haufen&ldquo; gilt, hängt von Gesprächskontext und Vergleich ab.</li></ul><p>Jede Antwort opfert etwas: Intuition, klassische Logik oder scharfe Semantik.</p>",
+        "kontext": "<p>Das Paradoxon stammt von Eubulides von Milet (4. Jh. v. Chr.) — demselben Megariker, der auch das Lügner-Paradoxon formulierte. &bdquo;Sorites&ldquo; (griechisch <em>soros</em> = Haufen) ist strukturell identisch mit dem <strong>Haar-auf-dem-Kopf-Paradoxon</strong> (wann ist jemand kahl?) und dem <strong>Groß/Klein-Paradoxon</strong>. In Juristerei, Medizin und Politik taucht es konkret auf: Ab wann ist jemand erwachsen? Ab welcher Dosis gilt ein Medikament als &bdquo;sicher&ldquo;? Ab wann ist eine Mehrheit &bdquo;deutlich&ldquo;?</p><p>Modern bedeutsam ist das Paradoxon für <strong>maschinelles Lernen</strong>: Klassifikatoren müssen vage Grenzen (Katze vs. Luchs, spam vs. kein spam) technisch fixieren — und erben damit die Sorites-Struktur. Deshalb liefern neuronale Netze an den Rändern ihrer Trainingsverteilung unvermeidlich willkürliche Entscheidungen.</p>",
+        "erkenntnis": "Vage Prädikate sind kein Defekt der Sprache — sie sind oft genau richtig für eine Welt, in der scharfe Grenzen nicht existieren. Wer Entscheidungen auf vage Begriffe stützt, sollte die Grenze explizit machen — oder zumindest wissen, dass er sie wählt.",
     },
     # ── Physik ───────────────────────────────────────────────────────────
     "schroedinger-katze": {
