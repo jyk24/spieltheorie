@@ -574,6 +574,7 @@ RAETSEL_META = [
     {"id":"infinite-monkey","name":"Infinite Monkey Theorem","icon":"🐒","beschreibung":"Ein Affe tippt zufällig. Bei unendlich viel Zeit – tippt er Hamlet? Die Antwort ist theoretisch ja. Aber wie unendlich lang ist \"unendlich\"?","typ":"Unendlichkeit","schwierigkeit":"Mittel","dauer":"4 min","kategorie":"Wahrscheinlichkeit"},
     {"id":"drunkards-walk","name":"Der Drunkard's Walk","icon":"🚶","beschreibung":"Ein Betrunkener macht zufällig einen Schritt vor oder zurück. Wie weit ist er nach 100 Schritten vom Start entfernt? Die Antwort ist √100 = 10.","typ":"Zufallspfade","schwierigkeit":"Mittel","dauer":"4 min","kategorie":"Wahrscheinlichkeit"},
     {"id":"littlewoods-law","name":"Littlewoods Gesetz der Wunder","icon":"✨","beschreibung":"Littlewood: Ein \"Wunder\" ist ein Ereignis mit Wahrscheinlichkeit 1 zu einer Million. Wie oft erleben wir solche Wunder – und warum sind sie gar nicht überraschend?","typ":"Koinzidenz","schwierigkeit":"Einsteiger","dauer":"3 min","kategorie":"Wahrscheinlichkeit"},
+    {"id":"nicht-transitive-wuerfel","name":"Nicht-transitive Würfel","icon":"🎲","beschreibung":"Vier Würfel: A schlägt B, B schlägt C, C schlägt D – und D schlägt A. Rock-Paper-Scissors mit Zahlen. Wer zuerst wählt, verliert. Efrons Lieblingsparadoxon.","typ":"Wahrscheinlichkeits-Paradox","schwierigkeit":"Mittel","dauer":"5 min","kategorie":"Wahrscheinlichkeit"},
     # ── Kommunikation (neu) ──────────────────────────────────────────────────
     {"id":"johari-fenster","name":"Das Johari-Fenster","icon":"🪟","beschreibung":"Vier Felder beschreiben, was dir und anderen über dich bekannt ist. Welches Feld nennt man den \"Blinden Fleck\" – und wie verkleinert man ihn?","typ":"Selbstreflexion","schwierigkeit":"Einsteiger","dauer":"4 min","kategorie":"Kommunikation"},
     {"id":"vier-ohren-modell","name":"Das Vier-Ohren-Modell","icon":"👂","beschreibung":"\"Das Essen ist fertig\" – vier Botschaften in einem Satz. Schulz von Thun zeigt: Sprecher und Hörer verwenden selten dieselbe Ebene.","typ":"Kommunikationsmodell","schwierigkeit":"Einsteiger","dauer":"4 min","kategorie":"Kommunikation"},
@@ -4113,6 +4114,14 @@ def pawlow_hund_antwort(request: Request, antwort: str = Form(...)):
         request,
         "partials/pawlow_hund_result.html",
         {"antwort": antwort, "correct": correct},
+    )
+
+
+@router.get("/nicht-transitive-wuerfel", response_class=HTMLResponse)
+def nicht_transitive_wuerfel_page(request: Request):
+    ctx = {"active_page": "raetsel", **_nav_context("nicht-transitive-wuerfel")}
+    return templates.TemplateResponse(
+        request, "raetsel/nicht_transitive_wuerfel.html", ctx
     )
 
 

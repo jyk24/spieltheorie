@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+{% block title %}Nicht-transitive Würfel – Efrons Paradoxon{% endblock %}
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 py-8">
+
+  <!-- Breadcrumb -->
+  <div class="mb-6">
+    <a href="/raetsel" class="text-sm text-slate-400 hover:text-indigo-600">← Alle Rätsel</a>
+  </div>
+  <div class="flex items-center gap-3 mb-2">
+    <span class="text-4xl">🎲</span>
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-widest text-indigo-500">Wahrscheinlichkeit</p>
+      <h1 class="text-2xl font-bold text-gray-900">Nicht-transitive Würfel</h1>
+    </div>
+  </div>
+  <p class="text-gray-500 text-sm mb-8">Bradley Efron · ca. 1970 · Mittel · ~5 min</p>
+
+  <!-- Die Herausforderung -->
+  <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 mb-6">
+    <p class="text-sm font-semibold text-amber-800 mb-2">Die Wette</p>
+    <p class="text-sm text-amber-900 leading-relaxed">
+      Ich habe vier Würfel – A, B, C und D. <strong>Du darfst zuerst wählen</strong>. Danach wähle ich.
+      Wir würfeln viele Male, und wer öfter die höhere Zahl zeigt, gewinnt.
+      Klingt nach einem fairen Deal – dich zuerst wählen zu lassen?
+    </p>
+    <p class="text-sm text-amber-900 mt-2 font-semibold">
+      Spoiler: Ich gewinne im langen Mittel – und zwar immer, egal welchen Würfel du nimmst.
+    </p>
+  </div>
+
+  <!-- Die Würfel (Efron-Set) -->
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+    <h2 class="font-bold text-gray-800 mb-4">Die vier Efron-Würfel</h2>
+    <p class="text-sm text-gray-600 mb-4">Jeder hat 6 Seiten, aber mit ungewöhnlichen Zahlen:</p>
+    <div class="grid grid-cols-2 gap-3">
+      <div class="bg-rose-50 border border-rose-200 rounded-xl p-4 text-center">
+        <p class="text-xs font-bold text-rose-700 uppercase tracking-wide mb-1">Würfel A</p>
+        <p class="text-2xl font-mono text-rose-800">4 · 4 · 4 · 4 · 0 · 0</p>
+      </div>
+      <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center">
+        <p class="text-xs font-bold text-emerald-700 uppercase tracking-wide mb-1">Würfel B</p>
+        <p class="text-2xl font-mono text-emerald-800">3 · 3 · 3 · 3 · 3 · 3</p>
+      </div>
+      <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 text-center">
+        <p class="text-xs font-bold text-sky-700 uppercase tracking-wide mb-1">Würfel C</p>
+        <p class="text-2xl font-mono text-sky-800">6 · 6 · 2 · 2 · 2 · 2</p>
+      </div>
+      <div class="bg-violet-50 border border-violet-200 rounded-xl p-4 text-center">
+        <p class="text-xs font-bold text-violet-700 uppercase tracking-wide mb-1">Würfel D</p>
+        <p class="text-2xl font-mono text-violet-800">5 · 5 · 5 · 1 · 1 · 1</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interaktive Simulation -->
+  <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-6 mb-6">
+    <h2 class="font-bold text-gray-800 mb-2">Spiel es selbst</h2>
+    <p class="text-sm text-gray-600 mb-4">Wähle deinen Würfel. Ich wähle dann den, der ihn im Mittel schlägt. Wir würfeln 1 000 Mal.</p>
+    <div class="grid grid-cols-4 gap-2 mb-4">
+      <button data-pick="A" class="pick-btn bg-white border-2 border-rose-200 hover:border-rose-400 rounded-xl py-3 font-bold text-rose-700 transition-colors">A</button>
+      <button data-pick="B" class="pick-btn bg-white border-2 border-emerald-200 hover:border-emerald-400 rounded-xl py-3 font-bold text-emerald-700 transition-colors">B</button>
+      <button data-pick="C" class="pick-btn bg-white border-2 border-sky-200 hover:border-sky-400 rounded-xl py-3 font-bold text-sky-700 transition-colors">C</button>
+      <button data-pick="D" class="pick-btn bg-white border-2 border-violet-200 hover:border-violet-400 rounded-xl py-3 font-bold text-violet-700 transition-colors">D</button>
+    </div>
+    <div id="sim-result" class="hidden bg-white rounded-xl border border-indigo-100 p-4"></div>
+    <!-- Keep these utility classes discoverable for the Tailwind Play CDN scanner (they're injected dynamically by the sim script below). -->
+    <span class="hidden bg-rose-100 text-rose-700 bg-rose-500 bg-emerald-100 text-emerald-700 bg-emerald-500 bg-sky-100 text-sky-700 bg-sky-500 bg-violet-100 text-violet-700 bg-violet-500 bg-gray-400"></span>
+    <div class="flex gap-2 mt-3">
+      <button id="reset-btn" class="hidden flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 rounded-xl text-sm font-medium transition-colors">Nochmal</button>
+      <button id="replay-btn" class="hidden flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 rounded-xl text-sm font-medium transition-colors">Nochmal würfeln</button>
+    </div>
+  </div>
+
+  <!-- Die Kette -->
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+    <h2 class="font-bold text-gray-800 mb-3">Die Rock-Paper-Scissors-Kette</h2>
+    <p class="text-sm text-gray-600 mb-4">Jeder Würfel schlägt genau den nächsten – mit <strong>2/3 Wahrscheinlichkeit</strong>:</p>
+    <div class="flex items-center justify-around text-center text-sm font-bold flex-wrap gap-2">
+      <span class="px-3 py-2 bg-rose-100 text-rose-700 rounded-lg">A</span>
+      <span class="text-gray-400">→ 2/3 →</span>
+      <span class="px-3 py-2 bg-emerald-100 text-emerald-700 rounded-lg">B</span>
+      <span class="text-gray-400">→ 2/3 →</span>
+      <span class="px-3 py-2 bg-sky-100 text-sky-700 rounded-lg">C</span>
+      <span class="text-gray-400">→ 2/3 →</span>
+      <span class="px-3 py-2 bg-violet-100 text-violet-700 rounded-lg">D</span>
+      <span class="text-gray-400">→ 2/3 →</span>
+      <span class="px-3 py-2 bg-rose-100 text-rose-700 rounded-lg">A</span>
+    </div>
+    <p class="text-xs text-gray-500 mt-3 italic">Die Kette schließt sich – Intransitivität in Reinform.</p>
+  </div>
+
+  <!-- Warum funktioniert das? -->
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+    <h2 class="font-bold text-gray-800 mb-3">Warum ist das paradox?</h2>
+    <p class="text-sm text-gray-600 leading-relaxed mb-3">
+      In fast allen Spielen sind Vergleiche <strong>transitiv</strong>: Wenn A &gt; B und B &gt; C, dann auch A &gt; C.
+      Das gilt für Körpergröße, Schach-Elo und alle gewöhnlichen Würfel.
+    </p>
+    <p class="text-sm text-gray-600 leading-relaxed mb-3">
+      Bei Zufallsvariablen ist das nicht garantiert. Die Relation "schlägt öfter als" vergleicht nicht
+      Mittelwerte, sondern <em>Paarvergleiche pro Wurf</em>. Und die können einen Kreislauf bilden.
+    </p>
+    <p class="text-sm text-indigo-700 bg-indigo-50 rounded-lg p-3">
+      💡 Rechne kurz: Wenn A = 4 (W=2/3), schlägt A jede 3 von B. Wenn A = 0 (W=1/3), verliert A immer.
+      Also P(A&gt;B) = 2/3. Dieselbe Rechnung für B&gt;C, C&gt;D, D&gt;A – alle 2/3.
+    </p>
+  </div>
+
+  <!-- Verwandte Paradoxien -->
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+    <h2 class="font-bold text-gray-800 mb-3">Wo begegnest du dem noch?</h2>
+    <div class="space-y-3">
+      <div class="flex gap-3">
+        <span class="text-xl flex-shrink-0">🗳️</span>
+        <div>
+          <p class="text-sm font-semibold text-gray-800">Condorcet-Paradoxon</p>
+          <p class="text-sm text-gray-600">Mehrheitswahlen zwischen Kandidaten können ebenfalls Zyklen bilden: A schlägt B, B schlägt C, C schlägt A. Darum gibt es "kein faires Wahlsystem" (Arrow-Theorem).</p>
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-xl flex-shrink-0">♟️</span>
+        <div>
+          <p class="text-sm font-semibold text-gray-800">Spieltheorie</p>
+          <p class="text-sm text-gray-600">Wer die zweite Wahl hat, hat hier einen Vorteil – das kehrt übliche Intuition um. Perfekt für ein reines Mixed-Strategy-Spiel.</p>
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-xl flex-shrink-0">🎾</span>
+        <div>
+          <p class="text-sm font-semibold text-gray-800">Sport-Match-ups</p>
+          <p class="text-sm text-gray-600">Spielstil-Kreisläufe: Spieler X gewinnt gegen Y, Y gegen Z, Z gegen X. "Mein Angstgegner" ist oft intransitive Dynamik, keine Zufallsschwankung.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Geschichte -->
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+    <h2 class="font-bold text-gray-800 mb-3">Die Entdeckung</h2>
+    <p class="text-sm text-gray-600 leading-relaxed">
+      Diese Würfelserie stammt vom Statistiker <strong>Bradley Efron</strong> (Stanford) und wurde 1970 durch
+      Martin Gardner in <em>Scientific American</em> populär. Warren Buffett bot einmal Bill Gates ein Spiel
+      mit nicht-transitiven Würfeln an. Gates erkannte die Falle – und bestand darauf, als Zweiter zu wählen.
+    </p>
+    <p class="text-sm text-gray-600 leading-relaxed mt-3">
+      Es gibt Varianten mit 3, 4 oder sogar 7 Würfeln (Oskar van Deventer), bei denen jeder Würfel
+      <em>mehrere</em> andere schlägt. Mathematisch ist das Thema eng verwandt mit stochastischer Dominanz
+      und mit zyklischen Präferenzen in der Sozialwahltheorie.
+    </p>
+  </div>
+
+  <!-- Navigation -->
+  <div class="flex gap-3">
+    <a href="/raetsel"
+       class="flex-1 text-center bg-slate-100 hover:bg-slate-200 text-slate-700 py-3 rounded-xl font-medium transition-colors text-sm">
+      ← Alle Rätsel
+    </a>
+    {% if next_puzzle %}
+    <a href="/raetsel/{{ next_puzzle.id }}"
+       class="flex-1 text-center bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl font-medium transition-colors text-sm">
+      {{ next_puzzle.icon }} {{ next_puzzle.name }} →
+    </a>
+    {% endif %}
+  </div>
+
+  <!-- Ähnliche Rätsel -->
+  {% if related_puzzles %}
+  <div class="mt-6">
+    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-3">Ähnliche Rätsel</p>
+    <div class="space-y-2">
+      {% for r in related_puzzles %}
+      <a href="/raetsel/{{ r.id }}"
+         class="flex items-start gap-3 p-3 bg-white border border-slate-100 rounded-xl hover:border-indigo-200 hover:shadow-sm transition-all">
+        <span class="text-xl">{{ r.icon }}</span>
+        <div>
+          <p class="font-semibold text-slate-800 text-sm">{{ r.name }}</p>
+          {% if r.beschreibung %}
+          <p class="text-xs text-slate-500 mt-0.5 line-clamp-2">{{ r.beschreibung }}</p>
+          {% endif %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+
+<script>
+(function() {
+  const DICE = {
+    A: [4, 4, 4, 4, 0, 0],
+    B: [3, 3, 3, 3, 3, 3],
+    C: [6, 6, 2, 2, 2, 2],
+    D: [5, 5, 5, 1, 1, 1],
+  };
+  // The best counter for each die (highest win rate from the Efron set).
+  const COUNTER = { A: 'D', B: 'A', C: 'B', D: 'C' };
+  const COLOR = { A: 'rose', B: 'emerald', C: 'sky', D: 'violet' };
+
+  function roll(d) {
+    const sides = DICE[d];
+    return sides[Math.floor(Math.random() * sides.length)];
+  }
+
+  function simulate(playerDie, aiDie, n) {
+    let playerWins = 0, aiWins = 0, ties = 0;
+    for (let i = 0; i < n; i++) {
+      const p = roll(playerDie), a = roll(aiDie);
+      if (p > a) playerWins++;
+      else if (a > p) aiWins++;
+      else ties++;
+    }
+    return { playerWins, aiWins, ties };
+  }
+
+  let lastPlayer = null, lastAI = null;
+
+  function runRound(playerDie) {
+    const aiDie = COUNTER[playerDie];
+    lastPlayer = playerDie;
+    lastAI = aiDie;
+    const N = 1000;
+    const r = simulate(playerDie, aiDie, N);
+    const pPct = (r.playerWins / N * 100).toFixed(1);
+    const aPct = (r.aiWins / N * 100).toFixed(1);
+    const tPct = (r.ties / N * 100).toFixed(1);
+    const playerColor = COLOR[playerDie];
+    const aiColor = COLOR[aiDie];
+    const verdict = r.aiWins > r.playerWins
+      ? `<p class="text-sm font-semibold text-rose-700 mt-2">Der Computer gewinnt häufiger – wie theoretisch vorhergesagt (ca. 67 %).</p>`
+      : `<p class="text-sm font-semibold text-emerald-700 mt-2">Du hast diesmal mehr Würfe gewonnen – mit nur 1 000 Würfen können Ausreißer passieren.</p>`;
+    const box = document.getElementById('sim-result');
+    box.innerHTML = `
+      <p class="text-sm font-semibold text-gray-800 mb-3">${N} Würfe: Du mit <span class="px-2 py-0.5 bg-${playerColor}-100 text-${playerColor}-700 rounded font-bold">${playerDie}</span>, Computer mit <span class="px-2 py-0.5 bg-${aiColor}-100 text-${aiColor}-700 rounded font-bold">${aiDie}</span></p>
+      <div class="space-y-1 text-sm">
+        <div class="flex items-center gap-2">
+          <span class="w-20 text-gray-600">Du:</span>
+          <div class="flex-1 bg-gray-100 rounded-full h-3 overflow-hidden"><div class="h-full bg-${playerColor}-500" style="width:${pPct}%"></div></div>
+          <span class="w-14 text-right font-mono text-gray-700">${pPct}%</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-20 text-gray-600">Computer:</span>
+          <div class="flex-1 bg-gray-100 rounded-full h-3 overflow-hidden"><div class="h-full bg-${aiColor}-500" style="width:${aPct}%"></div></div>
+          <span class="w-14 text-right font-mono text-gray-700">${aPct}%</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-20 text-gray-500">Gleichstand:</span>
+          <div class="flex-1 bg-gray-100 rounded-full h-3 overflow-hidden"><div class="h-full bg-gray-400" style="width:${tPct}%"></div></div>
+          <span class="w-14 text-right font-mono text-gray-500">${tPct}%</span>
+        </div>
+      </div>
+      ${verdict}
+      <p class="text-xs text-gray-500 mt-3 italic">Egal welchen Würfel du wählst – der Computer hat immer einen, der ihn im Erwartungswert schlägt.</p>
+    `;
+    box.classList.remove('hidden');
+    document.getElementById('reset-btn').classList.remove('hidden');
+    document.getElementById('replay-btn').classList.remove('hidden');
+  }
+
+  document.querySelectorAll('.pick-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      runRound(btn.getAttribute('data-pick'));
+    });
+  });
+  document.getElementById('reset-btn').addEventListener('click', function() {
+    document.getElementById('sim-result').classList.add('hidden');
+    this.classList.add('hidden');
+    document.getElementById('replay-btn').classList.add('hidden');
+  });
+  document.getElementById('replay-btn').addEventListener('click', function() {
+    if (lastPlayer) runRound(lastPlayer);
+  });
+})();
+</script>
+
+{% endblock %}
