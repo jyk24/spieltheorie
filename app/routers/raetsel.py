@@ -631,6 +631,10 @@ RAETSEL_META = [
     {"id":"planungsfehlschluss","name":"Der Planungsfehlschluss","icon":"📅","beschreibung":"Studenten schätzten, wie lange ihre Abschlussarbeit dauert. Selbst der 'pessimistischste Fall' lag drastisch daneben. Kahneman & Tversky (1979): Warum wir systematisch zu optimistisch planen.","typ":"Kognitions-Experiment","schwierigkeit":"Einsteiger","dauer":"3 min","kategorie":"Kognition"},
     {"id":"attributionsfehler","name":"Fundamentaler Attributionsfehler","icon":"🎭","beschreibung":"Versuchspersonen schrieben pro-Castro-Aufsätze – zufällig zugewiesen. Trotzdem schlossen Leser auf die wahre Meinung der Autoren. Lee Ross (1977): Wir sehen Persönlichkeit statt Situation.","typ":"Psychologie-Experiment","schwierigkeit":"Einsteiger","dauer":"3 min","kategorie":"Psychologie"},
     {"id":"schlaeger-ball","name":"Schläger und Ball","icon":"⚾","beschreibung":"Ein Schläger und ein Ball kosten zusammen 1,10 €. Der Schläger kostet 1 € mehr als der Ball. Wie viel kostet der Ball?","typ":"Kognitionstest","schwierigkeit":"Einsteiger","dauer":"1 min","kategorie":"Kognition"},
+    # ── Neue Rätsel (Dezember 2026) ──────────────────────────────────────────
+    {"id":"pascalsche-wette","name":"Pascals Wette","icon":"🎲","beschreibung":"Blaise Pascal (1670): Wenn du nicht weißt, ob Gott existiert – wie entscheidest du mit reiner Erwartungswert-Logik? Das vielleicht älteste Argument der Entscheidungstheorie – und seine berühmte Schwachstelle.","typ":"Entscheidungstheorie","schwierigkeit":"Mittel","dauer":"5 min","kategorie":"Mathematik"},
+    {"id":"party-problem","name":"Das Party-Problem (Ramsey R(3,3))","icon":"🥂","beschreibung":"Sechs Personen auf einer Party. Je zwei kennen sich – oder nicht. Garantiert existieren drei, die sich alle untereinander kennen, oder drei, die sich alle untereinander nicht kennen. Warum? Und bei fünf Personen?","typ":"Kombinatorik","schwierigkeit":"Mittel","dauer":"5 min","kategorie":"Mathematik"},
+    {"id":"sorites","name":"Das Sorites-Paradoxon","icon":"🏖️","beschreibung":"Eine Million Sandkörner sind ein Haufen. Entfernst du ein Korn, bleibt es ein Haufen. Also ist auch ein einzelnes Korn ein Haufen? Das Haufen-Paradoxon zeigt die Grenzen scharfer Begriffe.","typ":"Logik-Paradox","schwierigkeit":"Mittel","dauer":"4 min","kategorie":"Logik"},
 ]
 
 
@@ -4063,6 +4067,58 @@ GENERIC_PUZZLES: dict = {
         "erklaerung": "<p>Ball = x. Schläger = x + 1,00 €. Zusammen: x + (x + 1,00) = 1,10 €.</p><p>→ 2x = 0,10 → x = <strong>0,05 €</strong></p><p>Die meisten Menschen nennen spontan 10 Cent. Das ist falsch: Wäre der Ball 10 Cent, würde der Schläger 1,10 € kosten – und zusammen käme man auf 1,20 €, nicht auf 1,10 €.</p>",
         "kontext": "<p><strong>Der Cognitive Reflection Test (CRT)</strong> - Shane Frederick, 2005</p><p>Diese Aufgabe ist eine von drei Fragen des bekanntesten Tests zur kognitiven Reflexionsfaehigkeit. Er misst, ob jemand die schnelle, impulsive Antwort uebernimmt - oder inne haelt und nachrechnet.</p><p>Daniel Kahneman beschreibt dieses Phaenomen in <em>Thinking, Fast and Slow</em> (2011) als Konflikt zwischen <strong>System 1</strong> (schnell, automatisch, intuitiv) und <strong>System 2</strong> (langsam, bewusst, analytisch). System 1 liefert blitzschnell '10 Cent' als plausible Antwort - und System 2 uebernimmt diese oft ungeprueft.</p><ul class=\"list-disc ml-4 mt-2 space-y-1 text-sm\"><li>Nur ~20% der Probanden in Fredericks Originalstudien gaben sofort die richtige Antwort</li><li>Studierende an MIT und Harvard lagen mehrheitlich falsch</li><li>Der CRT-Score korreliert mit Ergebnissen in Wahrscheinlichkeitsaufgaben und Wirtschaftsspielen</li><li>Wer sich mehr Zeit nimmt, liegt haeufiger richtig - unabhaengig von Intelligenz</li></ul>",
         "erkenntnis": "Die erste plausible Antwort ist nicht immer die richtige. Intuitionen sollten bei konkreten Rechenaufgaben kurz gegengeprüft werden – ein einziger Satz Algebra hätte gereicht.",
+    },
+    # ── Neu (Dezember 2026) ───────────────────────────────────────────────
+    "pascalsche-wette": {
+        "id": "pascalsche-wette", "name": "Pascals Wette", "icon": "🎲",
+        "farbe": "indigo", "kategorie": "Mathematik",
+        "schwierigkeit": "Mittel", "dauer": "5 min",
+        "setup": "Blaise Pascal (<em>Pensées</em>, 1670) formulierte das erste systematische Argument der Entscheidungstheorie unter Unsicherheit. Es gibt zwei Möglichkeiten: Gott existiert — oder nicht. Du musst dich entscheiden, entsprechend zu leben — oder nicht. Die vier Auszahlungen ergeben eine Entscheidungsmatrix:<br><br>• Du glaubst, Gott existiert &nbsp;→&nbsp; ewiges Glück (+∞)<br>• Du glaubst, Gott existiert nicht &nbsp;→&nbsp; endliche Mühe umsonst (−c)<br>• Du glaubst nicht, Gott existiert &nbsp;→&nbsp; ewige Strafe (−∞) oder nichts<br>• Du glaubst nicht, Gott existiert nicht &nbsp;→&nbsp; endlicher Zeitgewinn (+c)",
+        "frage": "Was folgt — selbst wenn die Wahrscheinlichkeit, dass Gott existiert, winzig klein ist?",
+        "optionen": [
+            {"text": "Da die Wahrscheinlichkeit klein ist, lohnt Nicht-Glauben: E[nicht glauben] > E[glauben]", "hinweis": "Was passiert, wenn man eine Zahl mit ∞ multipliziert?"},
+            {"text": "Auch bei winziger Wahrscheinlichkeit p > 0 dominiert +∞ · p den endlichen Verlust — Glauben lohnt immer", "hinweis": "Pascals Ergebnis — mit einer berühmten Schwachstelle"},
+            {"text": "Die Wahl ist gleichwertig — Erwartungswerte mit Unendlichkeit sind unvergleichbar", "hinweis": "Genau das ist die moderne Kritik"},
+            {"text": "Man sollte würfeln — reiner Zufall maximiert den Erwartungswert", "hinweis": "Zufall bringt hier keinen Vorteil"},
+        ],
+        "loesung_text": "Unter Pascals Annahmen: +∞ · p dominiert jeden endlichen Verlust",
+        "erklaerung": "<p>Der Erwartungswert für „glauben“ ist p·∞ + (1−p)·(−c). Für jedes p > 0 ergibt das ∞. Der Erwartungswert für „nicht glauben“ ist endlich. Also gewinnt „glauben“ unter Pascals Matrix — rein formal.</p><p><strong>Die Schwachstelle: </strong>Dieses Argument funktioniert für <em>jede</em> Religion, die ∞ als Belohnung verspricht — das sogenannte <em>Vielgöttereinwand</em> (Diderot). Außerdem lassen sich Erwartungswerte mit ∞ mathematisch nicht konsistent vergleichen (St.-Petersburg-ähnliche Paradoxien).</p>",
+        "kontext": "<p>Pascals Wette ist der Urahn moderner <strong>Entscheidungstheorie unter Unsicherheit</strong>. Dieselbe Logik taucht heute auf bei: Klimawandel-Politik (asymmetrische Kosten), Pandemievorsorge, existenzielle KI-Risiken (Bostrom), Kryoniks. Überall gilt: Wenn der mögliche Schaden extrem groß ist, kann selbst eine kleine Wahrscheinlichkeit Vorsicht rechtfertigen.</p><p>Die moderne Entscheidungstheorie umgeht Unendlichkeiten durch <em>beschränkte Nutzenfunktionen</em> oder <em>Expected-Utility-Theorie mit endlichen Payoffs</em>.</p>",
+        "erkenntnis": "Wo die Auszahlungen asymmetrisch sind, zählt nicht nur die Wahrscheinlichkeit, sondern das Produkt aus beiden. Doch Erwartungswerte mit Unendlichkeit sind trickreich — jede ∞-Geschichte verlangt dasselbe Opfer.",
+    },
+    "party-problem": {
+        "id": "party-problem", "name": "Das Party-Problem (Ramsey R(3,3))", "icon": "🥂",
+        "farbe": "emerald", "kategorie": "Mathematik",
+        "schwierigkeit": "Mittel", "dauer": "5 min",
+        "setup": "Du lädst <strong>sechs Personen</strong> auf eine Party ein. Jedes Paar kennt sich entweder – oder kennt sich nicht. Zeichne das als Graph: 6 Punkte, verbinde jedes Paar entweder mit einer <span class=\"text-emerald-700 font-semibold\">grünen</span> Kante (kennen sich) oder einer <span class=\"text-rose-700 font-semibold\">roten</span> Kante (kennen sich nicht). Insgesamt 15 Kanten.",
+        "frage": "Was lässt sich bei <em>jeder</em> möglichen Belegung garantieren?",
+        "optionen": [
+            {"text": "Es gibt keine Garantie — bei geschickter Anordnung kann man alles vermeiden", "hinweis": "Die Ramsey-Theorie sagt etwas anderes"},
+            {"text": "Es gibt immer 3 Personen, die sich paarweise kennen — oder 3, die sich paarweise nicht kennen", "hinweis": "Das klassische Ramsey-Resultat R(3,3) = 6"},
+            {"text": "Es gibt immer 4 Personen, die sich alle kennen", "hinweis": "Dafür bräuchte man R(4,2) oder mehr Personen"},
+            {"text": "Die Garantie gilt erst ab 10 Personen", "hinweis": "Für R(3,3) genügen schon 6"},
+        ],
+        "loesung_text": "Immer 3 paarweise bekannte ODER 3 paarweise fremde Personen — R(3,3) = 6",
+        "erklaerung": "<p>Nimm eine beliebige Person A. Sie hat 5 Verbindungen — nach dem Schubfachprinzip müssen davon mindestens 3 dieselbe Farbe haben. O.B.d.A. seien B, C, D drei 'grüne' Bekannte von A.</p><ul class=\"list-disc ml-5 mt-2\"><li>Ist unter B, C, D irgendeine grüne Kante (z.B. B-C), bilden A, B, C ein grünes Dreieck (3 paarweise Bekannte).</li><li>Ist zwischen B, C, D keine grüne Kante, so sind alle drei rot — B, C, D bilden ein rotes Dreieck (3 paarweise Fremde).</li></ul><p>In beiden Fällen existiert ein monochromatisches Dreieck. ∎</p><p>Bei <strong>5 Personen</strong> gibt es ein Gegenbeispiel (Petersen-ähnliches Muster), also ist R(3,3) = 6 die kleinste Zahl mit dieser Garantie.</p>",
+        "kontext": "<p>Dies ist der Einstieg in die <strong>Ramsey-Theorie</strong> (Frank P. Ramsey, 1930) — eine ganze Disziplin über unausweichliche Ordnung in großen Strukturen. Ramseys Motto: <em>„Complete disorder is impossible.“</em></p><p>Ramsey-Zahlen wachsen explosionsartig. R(4,4) = 18 ist bekannt, aber R(5,5) ist <em>bis heute ungelöst</em> — bekannt ist nur, dass es zwischen 43 und 48 liegt. Erdős sagte einmal: Wenn Aliens unsere Erde zerstören wollen, falls wir R(5,5) nicht in einem Jahr berechnen, sollten wir alle Mathematiker und Computer mobilisieren. Müssten wir R(6,6) in einem Jahr berechnen, wäre es besser, sofort die Aliens anzugreifen.</p>",
+        "erkenntnis": "Ab einer gewissen Größe entsteht Struktur zwangsläufig — Chaos ist eine Sache kleiner Systeme. Netzwerkanalyse, Codierungstheorie und Kommunikationsnetze bauen auf dieser Einsicht auf.",
+    },
+    "sorites": {
+        "id": "sorites", "name": "Das Sorites-Paradoxon", "icon": "🏖️",
+        "farbe": "amber", "kategorie": "Logik",
+        "schwierigkeit": "Mittel", "dauer": "4 min",
+        "setup": "Das <em>sōros</em> („Haufen“) ist ein Gedankenspiel von Eubulides (4. Jh. v. Chr.):<br><br>1. Eine Million Sandkörner bilden einen Haufen.<br>2. Entfernt man von einem Haufen <em>ein einziges</em> Korn, bleibt es ein Haufen.<br><br>Wendet man Regel 2 eine Million Mal auf Prämisse 1 an, folgt scheinbar: <em>Ein einzelnes Sandkorn ist ein Haufen.</em> Das ist absurd — aber welche Prämisse war falsch?",
+        "frage": "Welche Antwort haben Philosophen auf das Haufen-Paradoxon entwickelt?",
+        "optionen": [
+            {"text": "Es existiert eine scharfe, aber uns unbekannte Grenze (z.B. 9 723 Körner) — <em>Epistemizismus</em>", "hinweis": "Williamson (1994) — die Grenze existiert, nur wir sehen sie nicht"},
+            {"text": "'Haufen' ist vage: es gibt Grauzonen mit mehrwertigen Wahrheitswerten (0–1) — <em>Fuzzy-Logik</em>", "hinweis": "Zadeh (1965): Wahrheitswerte zwischen 'wahr' und 'falsch'"},
+            {"text": "'Haufen' hat mehrere zulässige Grenzen — je nach Kontext (<em>Supervaluation</em>)", "hinweis": "Fine (1975): Alle Grenzen, die kein Gegenbeispiel erlauben, sind erlaubt"},
+            {"text": "Alle drei Ansätze sind legitim — das Paradoxon zeigt, dass Alltagssprache mehrere konsistente Formalisierungen zulässt", "hinweis": "Die heute verbreitetste Haltung"},
+        ],
+        "loesung_text": "Alle drei Ansätze sind legitim — jeder löst das Paradoxon anders, ohne die Alltagssprache zu zerstören",
+        "erklaerung": "<p>Das Paradoxon ist nicht in der Logik, sondern in der <strong>Vagheit natürlicher Prädikate</strong>. 'Haufen', 'kahl', 'reich', 'erwachsen' — alle haben keine scharfen Grenzen.</p><ul class=\"list-disc ml-5 mt-2 space-y-1 text-sm\"><li><strong>Epistemizismus:</strong> Es gibt eine exakte Grenze (vielleicht 134 Körner), nur unser Wissen ist unvollständig.</li><li><strong>Fuzzy-Logik:</strong> '500 Körner sind zu 0,7 ein Haufen.' Mathematisch sauber, aber kontraintuitiv in der Konjunktion.</li><li><strong>Supervaluation:</strong> Eine Aussage ist wahr, wenn sie unter allen zulässigen Grenzziehungen wahr ist. 'Eine Million sind ein Haufen' ist super-wahr; 'Ein einzelnes Korn ist ein Haufen' ist super-falsch; '200 Körner sind ein Haufen' hat keinen Wahrheitswert.</li></ul>",
+        "kontext": "<p>Sorites-Argumente tauchen überall auf: Wann ist ein Embryo eine Person? Wann ist jemand erwachsen, reich, obdachlos? Juristische und ethische Debatten (Abtreibung, Steuerstufen, KI-Bewusstsein) laufen oft auf verkleidete Sorites-Probleme hinaus.</p><p>Praktische Lösungsstrategien: <em>Schwellenwerte definieren</em> (Volljährigkeit ab 18), <em>Verlauf abbilden</em> (Progressionssteuer) oder <em>kontextabhängig entscheiden</em>. Reine Logik kann Vagheit nicht wegbeweisen — nur verwalten.</p>",
+        "erkenntnis": "Nicht jedes Paradoxon zeigt einen Denkfehler — manche zeigen, dass unsere Sprache mit kontinuierlichen Phänomenen arbeitet und diskrete Übergänge nur konventionell setzt. Wo eine Grenze willkürlich ist, muss sie trotzdem gesetzt werden — aber nicht entdeckt.",
     },
 }
 
