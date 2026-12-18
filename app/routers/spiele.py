@@ -62,6 +62,12 @@ from ..game_engine import (
     wc_play_round,
     cournot_final_result,
     cournot_play_round,
+    nim_ai_move,
+    nim_apply_move,
+    nim_final_result,
+    nim_is_game_over,
+    nim_new_round,
+    nim_process_turn,
 )
 from ..services import save_game_session
 
@@ -609,6 +615,15 @@ GAME_META = [
         "schwierigkeit": "Einsteiger",
         "runden": 5,
         "konzept": "Englische Auktion, Privatwertauktion, Dominante Strategie",
+    },
+    {
+        "id": "nim",
+        "name": "Nim",
+        "icon": "⚫",
+        "beschreibung": "3 Haufen Steine – wer den letzten nimmt, gewinnt. Das klassische kombinatorische Spiel mit perfekter mathematischer Lösung: Sprague-Grundy & Nim-Summe (XOR).",
+        "schwierigkeit": "Fortgeschritten",
+        "runden": 5,
+        "konzept": "Sprague-Grundy-Theorem, Nim-Summe, Kombinatorische Spieltheorie",
     },
     {
         "id": "cournot",
@@ -2907,6 +2922,244 @@ def cournot_zug(
             "max_rounds": 6,
             "total_player": total_player,
             "total_ai": total_ai,
+            "strategy_info": strategy_info,
+            "new_achievements": new_achievements,
+        },
+    )
+
+
+# ---------------------------------------------------------------------------
+# Nim – Kombinatorische Spieltheorie (Sprague-Grundy)
+# ---------------------------------------------------------------------------
+
+NIM_STRATEGY_POOL = ["perfect", "near_optimal", "greedy", "cautious", "random"]
+NIM_STRATEGY_WEIGHTS = [20, 30, 20, 15, 15]
+
+NIM_STRATEGY_INFO = {
+    "perfect": {
+        "icon": "♟️",
+        "name": "Sprague-Grundy-KI (Perfekt)",
+        "verhalten": "Die KI berechnete jeden Zug die Nim-Summe (XOR aller Haufengrößen) und spielte den mathematisch optimalen Zug. Aus einer Gewinnposition heraus ist diese KI unschlagbar.",
+        "gegencheck": "Deine einzige Chance: Die KI in einer Verluststellung antreten lassen (Nim-Summe ≠ 0 beim Spielstart). Spiele dann selbst optimal und bringe die Nim-Summe nach jedem deiner Züge auf 0.",
+        "lesson_slug": "spieltheorie-grundlagen",
+        "lesson_title": "Spieltheorie-Grundlagen",
+    },
+    "near_optimal": {
+        "icon": "🧠",
+        "name": "Fast-perfekte KI",
+        "verhalten": "Die KI spielte zu etwa 75% den optimalen Sprague-Grundy-Zug, 25% zufällig. Starkes Spiel mit vereinzelten Fehlern – nutzbar für aufmerksame Spieler.",
+        "gegencheck": "Jede Runde die aktuelle Nim-Summe im Kopf behalten. Wenn sie vor deinem Zug ≠ 0 ist, kannst du gewinnen – finde den Haufen, aus dem du so viele Steine nimmst, dass die XOR-Summe 0 wird.",
+        "lesson_slug": "spieltheorie-grundlagen",
+        "lesson_title": "Spieltheorie-Grundlagen",
+    },
+    "greedy": {
+        "icon": "💥",
+        "name": "Gierige KI",
+        "verhalten": "Die KI räumte immer den größten Haufen komplett leer. Starke Taktik gegen Anfänger, verliert aber systematisch gegen jeden, der die Nim-Summe kennt.",
+        "gegencheck": "Nach einem gierigen Zug ist meist nur noch 1 Haufen übrig – dann nimmst du einfach alle Steine. Du musst nur den Zustand vor deinem letzten Zug 'gerade' halten.",
+        "lesson_slug": "spieltheorie-grundlagen",
+        "lesson_title": "Spieltheorie-Grundlagen",
+    },
+    "cautious": {
+        "icon": "🐢",
+        "name": "Vorsichtige KI",
+        "verhalten": "Die KI nahm immer nur einen einzigen Stein, und das stets vom größten Haufen. Langsame, aber vorhersagbare Strategie.",
+        "gegencheck": "Spiele Sprague-Grundy-optimal – diese KI gibt dir viel Zeit, die Nim-Summe zu berechnen und auf 0 zu setzen.",
+        "lesson_slug": "spieltheorie-grundlagen",
+        "lesson_title": "Spieltheorie-Grundlagen",
+    },
+    "random": {
+        "icon": "🎲",
+        "name": "Zufalls-KI",
+        "verhalten": "Die KI wählte Haufen und Steinzahl zufällig. Gelegentlich stolpert sie in gute Züge, meistens spielt sie aber suboptimal.",
+        "gegencheck": "Konsequent Nim-Sum = 0 nach deinem Zug anstreben. Die Zufalls-KI wird dich mit sehr hoher Wahrscheinlichkeit in Verlustposition belassen.",
+        "lesson_slug": "spieltheorie-grundlagen",
+        "lesson_title": "Spieltheorie-Grundlagen",
+    },
+}
+
+
+@router.get("/nim", response_class=HTMLResponse)
+def nim_page(request: Request):
+    hidden_strategy = _random.choices(NIM_STRATEGY_POOL, weights=NIM_STRATEGY_WEIGHTS)[0]
+    starting_piles = nim_new_round(1)
+    # Entscheide zufällig, wer in Runde 1 zuerst zieht (für Fairness)
+    starting_player = _random.choice(["player", "ai"])
+    # Wenn KI startet, führe ihren Zug sofort aus
+    initial_moves: list[dict] = []
+    initial_piles = list(starting_piles)
+    if starting_player == "ai":
+        ai_idx, ai_amount = nim_ai_move(hidden_strategy, initial_piles)
+        piles_after = nim_apply_move(initial_piles, ai_idx, ai_amount)
+        nim_sum_after = 0
+        for p in piles_after:
+            nim_sum_after ^= p
+        initial_moves.append({
+            "who": "ai",
+            "pile_idx": ai_idx,
+            "amount": ai_amount,
+            "piles_after": piles_after,
+            "nim_sum_after": nim_sum_after,
+        })
+        initial_piles = piles_after
+
+    nim_sum = 0
+    for p in initial_piles:
+        nim_sum ^= p
+
+    return templates.TemplateResponse(
+        request,
+        "games/nim.html",
+        {
+            "active_page": "spiele",
+            "hidden_strategy": hidden_strategy,
+            "max_rounds": 5,
+            "piles": initial_piles,
+            "piles_json": json.dumps(initial_piles),
+            "starting_player": starting_player,
+            "moves": initial_moves,
+            "moves_json": json.dumps(initial_moves),
+            "nim_sum": nim_sum,
+            "round_num": 1,
+            "rounds_history_json": "[]",
+            "player_wins": 0,
+            "ai_wins": 0,
+            "strategy": hidden_strategy,
+        },
+    )
+
+
+@router.post("/nim/zug", response_class=HTMLResponse)
+def nim_zug(
+    request: Request,
+    strategy: str = Form(...),
+    pile_idx: int = Form(...),
+    amount: int = Form(...),
+    piles_json: str = Form(...),
+    moves_json: str = Form(default="[]"),
+    starting_player: str = Form(...),
+    round_num: int = Form(default=1),
+    rounds_history_json: str = Form(default="[]"),
+    db: Session = Depends(get_db),
+):
+    piles = json.loads(piles_json)
+    moves = json.loads(moves_json)
+    rounds_history = json.loads(rounds_history_json)
+
+    turn_result = nim_process_turn(piles, pile_idx, amount, strategy, moves, starting_player)
+    if "error" in turn_result:
+        # Ungültiger Zug: unverändert zurückgeben
+        return templates.TemplateResponse(
+            request,
+            "partials/nim_result.html",
+            {
+                "error": turn_result["error"],
+                "piles": piles,
+                "piles_json": piles_json,
+                "moves": moves,
+                "moves_json": moves_json,
+                "strategy": strategy,
+                "starting_player": starting_player,
+                "round_num": round_num,
+                "rounds_history_json": rounds_history_json,
+                "max_rounds": 5,
+                "game_over_round": False,
+                "is_final": False,
+                "nim_sum": sum(piles),  # not actual xor but placeholder
+            },
+        )
+
+    new_piles = turn_result["piles"]
+    nim_sum_now = 0
+    for p in new_piles:
+        nim_sum_now ^= p
+
+    game_over_round = turn_result["game_over"]
+    round_winner = turn_result.get("winner")
+
+    is_final = False
+    final = None
+    strategy_info = None
+    new_achievements: list = []
+
+    if game_over_round:
+        rounds_history.append({
+            "round": round_num,
+            "starting_piles": moves[0]["piles_after"] if moves and moves[0]["who"] == "ai" else piles if round_num == 1 else None,
+            "winner": round_winner,
+            "moves": turn_result["moves"],
+            "starting_player": starting_player,
+        })
+        is_final = len(rounds_history) >= 5
+        if is_final:
+            final = nim_final_result(rounds_history)
+            _, new_achievements = save_game_session(
+                db,
+                user_id=request.state.current_user.id if request.state.current_user else None,
+                game_type="nim",
+                ai_strategy=strategy,
+                moves=rounds_history,
+                result=final["result"],
+                score=final["player_wins"],
+                ai_score=final["ai_wins"],
+            )
+            strategy_info = NIM_STRATEGY_INFO.get(strategy)
+
+    # Bereite nächste Runde vor
+    next_piles = new_piles
+    next_moves: list = turn_result["moves"]
+    next_round = round_num
+    next_starting_player = starting_player
+    if game_over_round and not is_final:
+        next_round = round_num + 1
+        next_piles = nim_new_round(next_round)
+        next_moves = []
+        # Abwechselnd starten
+        next_starting_player = "ai" if starting_player == "player" else "player"
+        if next_starting_player == "ai":
+            ai_idx, ai_amount = nim_ai_move(strategy, next_piles)
+            piles_after = nim_apply_move(next_piles, ai_idx, ai_amount)
+            sum_after = 0
+            for p in piles_after:
+                sum_after ^= p
+            next_moves.append({
+                "who": "ai",
+                "pile_idx": ai_idx,
+                "amount": ai_amount,
+                "piles_after": piles_after,
+                "nim_sum_after": sum_after,
+            })
+            next_piles = piles_after
+
+    next_nim_sum = 0
+    for p in next_piles:
+        next_nim_sum ^= p
+
+    player_wins = sum(1 for r in rounds_history if r["winner"] == "player")
+    ai_wins = sum(1 for r in rounds_history if r["winner"] == "ai")
+
+    return templates.TemplateResponse(
+        request,
+        "partials/nim_result.html",
+        {
+            "piles": next_piles,
+            "piles_json": json.dumps(next_piles),
+            "moves": next_moves,
+            "moves_json": json.dumps(next_moves),
+            "strategy": strategy,
+            "starting_player": next_starting_player,
+            "round_num": next_round,
+            "rounds_history": rounds_history,
+            "rounds_history_json": json.dumps(rounds_history),
+            "max_rounds": 5,
+            "game_over_round": game_over_round,
+            "round_winner": round_winner,
+            "is_final": is_final,
+            "final": final,
+            "nim_sum": next_nim_sum,
+            "last_round_moves": turn_result["moves"] if game_over_round else [],
+            "player_wins": player_wins,
+            "ai_wins": ai_wins,
             "strategy_info": strategy_info,
             "new_achievements": new_achievements,
         },

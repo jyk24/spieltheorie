@@ -258,6 +258,16 @@ GAMES: list[dict] = [
         "lesson_slug": "gemischte-strategien",
         "level": 6,
     },
+    {
+        "game_type": "nim",
+        "slug": "nim",
+        "name": "Nim",
+        "icon": "⚫",
+        "mechanic": "Sprague-Grundy-Theorem / Nim-Summe (XOR)",
+        "literature": "Sprague (1935), Grundy (1939)",
+        "lesson_slug": "spieltheorie-grundlagen",
+        "level": 6,
+    },
 ]
 
 # ── Lookup helpers ────────────────────────────────────────────────────────────

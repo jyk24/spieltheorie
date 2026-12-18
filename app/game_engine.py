@@ -1828,3 +1828,217 @@ def knopf_final_result(history: list[dict]) -> dict:
         "efficiency": efficiency,
         "total_rounds": len(history),
     }
+
+
+# ---------------------------------------------------------------------------
+# Nim – Klassisches Kombinatorisches Spiel (Sprague-Grundy-Theorem)
+# ---------------------------------------------------------------------------
+#
+# Regeln: 3 Haufen Steine. Jeder Spieler entfernt pro Zug >=1 Steine aus GENAU
+# einem Haufen. Wer den letzten Stein nimmt, gewinnt (Normalspiel-Konvention).
+#
+# Perfekte Strategie: XOR aller Haufengrößen (Nim-Summe).
+#   Nim-Summe = 0  →  der ziehende Spieler verliert bei perfektem Gegenspiel.
+#   Nim-Summe > 0  →  es existiert ein Zug, der die Nim-Summe auf 0 setzt.
+# ---------------------------------------------------------------------------
+
+NIM_PILE_SETUPS = [
+    [3, 4, 5],
+    [1, 4, 5],
+    [2, 3, 6],
+    [3, 5, 7],
+    [1, 2, 3],
+    [4, 5, 6],
+    [2, 5, 7],
+    [3, 4, 7],
+]
+
+
+def nim_optimal_move(piles: list[int]) -> tuple[int, int]:
+    """Gibt (pile_idx, amount) zurück für optimalen Nim-Zug.
+    Wenn keine Gewinnposition existiert, nimmt 1 aus erstem nicht-leerem Haufen."""
+    nim_sum = 0
+    for p in piles:
+        nim_sum ^= p
+    if nim_sum == 0:
+        # Verlorene Position – nimm minimal aus dem größten Haufen
+        max_pile = max(piles)
+        idx = piles.index(max_pile)
+        return idx, 1
+    for i, p in enumerate(piles):
+        target = p ^ nim_sum
+        if target < p:
+            return i, p - target
+    # Fallback (sollte nie erreicht werden)
+    return 0, 1
+
+
+def nim_ai_move(strategy: str, piles: list[int]) -> tuple[int, int]:
+    """Berechnet KI-Zug. Gibt (pile_idx, amount) zurück."""
+    non_empty = [(i, p) for i, p in enumerate(piles) if p > 0]
+    if not non_empty:
+        return 0, 0  # Spiel vorbei
+
+    if strategy == "perfect":
+        return nim_optimal_move(piles)
+
+    if strategy == "near_optimal":
+        # 75% optimal, 25% zufällig
+        if random.random() < 0.75:
+            return nim_optimal_move(piles)
+        idx, p = random.choice(non_empty)
+        return idx, random.randint(1, p)
+
+    if strategy == "greedy":
+        # Nimmt immer alles aus dem größten Haufen
+        max_pile = max(p for _, p in non_empty)
+        candidates = [i for i, p in non_empty if p == max_pile]
+        idx = random.choice(candidates)
+        return idx, piles[idx]
+
+    if strategy == "cautious":
+        # Nimmt immer nur 1 Stein aus dem größten Haufen
+        max_pile = max(p for _, p in non_empty)
+        candidates = [i for i, p in non_empty if p == max_pile]
+        idx = random.choice(candidates)
+        return idx, 1
+
+    # Fallback: random
+    idx, p = random.choice(non_empty)
+    return idx, random.randint(1, p)
+
+
+def nim_new_round(round_num: int) -> list[int]:
+    """Startet eine neue Nim-Runde mit zufälliger Haufenkonfiguration."""
+    return list(random.choice(NIM_PILE_SETUPS))
+
+
+def nim_apply_move(piles: list[int], pile_idx: int, amount: int) -> list[int]:
+    """Wendet einen Zug auf die Haufen an. Gibt neue Haufen zurück."""
+    new_piles = list(piles)
+    new_piles[pile_idx] = max(0, new_piles[pile_idx] - amount)
+    return new_piles
+
+
+def nim_is_game_over(piles: list[int]) -> bool:
+    """True wenn alle Haufen leer sind."""
+    return all(p == 0 for p in piles)
+
+
+def nim_process_turn(
+    piles: list[int],
+    pile_idx: int,
+    amount: int,
+    strategy: str,
+    moves: list[dict],
+    starting_player: str,
+) -> dict:
+    """Verarbeitet einen kompletten Spieler+KI-Turn.
+
+    Gibt zurück: neue Haufen, Zugliste, Status (fertig/weiter), ggf. Sieger.
+    """
+    # Spielerzug validieren und anwenden
+    if pile_idx < 0 or pile_idx >= len(piles):
+        return {"error": "invalid_pile"}
+    if amount < 1 or amount > piles[pile_idx]:
+        return {"error": "invalid_amount"}
+
+    piles_after_player = nim_apply_move(piles, pile_idx, amount)
+    nim_sum_before = 0
+    for p in piles:
+        nim_sum_before ^= p
+    was_winning = nim_sum_before != 0
+    nim_sum_after_player = 0
+    for p in piles_after_player:
+        nim_sum_after_player ^= p
+    optimal_move_available = was_winning
+    played_optimal = was_winning and nim_sum_after_player == 0
+
+    player_move = {
+        "who": "player",
+        "pile_idx": pile_idx,
+        "amount": amount,
+        "piles_after": piles_after_player,
+        "nim_sum_after": nim_sum_after_player,
+        "was_optimal": played_optimal,
+    }
+    moves.append(player_move)
+
+    # Hat der Spieler den letzten Stein genommen?
+    if nim_is_game_over(piles_after_player):
+        return {
+            "piles": piles_after_player,
+            "moves": moves,
+            "game_over": True,
+            "winner": "player",
+            "optimal_move_available": optimal_move_available,
+            "played_optimal": played_optimal,
+        }
+
+    # KI-Zug
+    ai_idx, ai_amount = nim_ai_move(strategy, piles_after_player)
+    piles_after_ai = nim_apply_move(piles_after_player, ai_idx, ai_amount)
+    nim_sum_after_ai = 0
+    for p in piles_after_ai:
+        nim_sum_after_ai ^= p
+    moves.append({
+        "who": "ai",
+        "pile_idx": ai_idx,
+        "amount": ai_amount,
+        "piles_after": piles_after_ai,
+        "nim_sum_after": nim_sum_after_ai,
+    })
+
+    if nim_is_game_over(piles_after_ai):
+        return {
+            "piles": piles_after_ai,
+            "moves": moves,
+            "game_over": True,
+            "winner": "ai",
+            "optimal_move_available": optimal_move_available,
+            "played_optimal": played_optimal,
+        }
+
+    return {
+        "piles": piles_after_ai,
+        "moves": moves,
+        "game_over": False,
+        "winner": None,
+        "optimal_move_available": optimal_move_available,
+        "played_optimal": played_optimal,
+    }
+
+
+def nim_final_result(rounds_history: list[dict]) -> dict:
+    """Berechnet Endergebnis nach N Runden."""
+    player_wins = sum(1 for r in rounds_history if r["winner"] == "player")
+    ai_wins = sum(1 for r in rounds_history if r["winner"] == "ai")
+    total_rounds = len(rounds_history)
+    total_moves = sum(len(r.get("moves", [])) for r in rounds_history)
+    # Optimale Spielerzüge: wie oft hat der Spieler in Gewinnposition
+    # auch einen optimalen Zug gewählt?
+    optimal_chances = sum(
+        1 for r in rounds_history
+        for m in r.get("moves", [])
+        if m.get("who") == "player" and m.get("was_optimal") is True
+    )
+    optimal_decisions = sum(
+        1 for r in rounds_history
+        for m in r.get("moves", [])
+        if m.get("who") == "player" and m.get("was_optimal") is not None
+    )
+    if player_wins > ai_wins:
+        result = "win"
+    elif player_wins < ai_wins:
+        result = "loss"
+    else:
+        result = "draw"
+    return {
+        "result": result,
+        "player_wins": player_wins,
+        "ai_wins": ai_wins,
+        "total_rounds": total_rounds,
+        "total_moves": total_moves,
+        "optimal_player_moves": optimal_chances,
+        "winning_decisions": optimal_decisions,
+    }

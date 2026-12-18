@@ -183,3 +183,98 @@ class TestVerhandlungssimulation:
         # Kein Crash, Ergebnis hat korrekte Struktur
         assert "offer" in result
         assert "deal" in result
+
+
+# ---------------------------------------------------------------------------
+# Nim (Sprague-Grundy)
+# ---------------------------------------------------------------------------
+
+from app.game_engine import (
+    nim_optimal_move,
+    nim_ai_move,
+    nim_apply_move,
+    nim_is_game_over,
+    nim_process_turn,
+    nim_final_result,
+)
+
+
+class TestNim:
+    def test_optimal_move_zeroes_nim_sum(self):
+        """Nach einem optimalen Zug muss die XOR-Summe 0 sein."""
+        piles = [3, 4, 5]  # 3 ⊕ 4 ⊕ 5 = 2 → Gewinnposition
+        idx, amount = nim_optimal_move(piles)
+        new = nim_apply_move(piles, idx, amount)
+        nim_sum = 0
+        for p in new:
+            nim_sum ^= p
+        assert nim_sum == 0
+
+    def test_optimal_move_losing_position_does_something(self):
+        """Aus einer Verlustposition heraus macht optimal irgendeinen Zug."""
+        piles = [2, 2, 0]  # XOR = 0 → Verlustposition
+        idx, amount = nim_optimal_move(piles)
+        assert amount >= 1
+        assert piles[idx] >= amount
+
+    def test_apply_move_reduces_pile(self):
+        new = nim_apply_move([3, 4, 5], 1, 2)
+        assert new == [3, 2, 5]
+
+    def test_apply_move_cannot_go_negative(self):
+        new = nim_apply_move([1, 2, 3], 2, 10)
+        assert new == [1, 2, 0]
+
+    def test_is_game_over(self):
+        assert nim_is_game_over([0, 0, 0])
+        assert not nim_is_game_over([0, 1, 0])
+
+    def test_process_turn_player_takes_last_stone(self):
+        """Wenn der Spieler den letzten Stein nimmt, gewinnt er sofort."""
+        res = nim_process_turn([0, 0, 1], 2, 1, "random", [], "player")
+        assert res["game_over"] is True
+        assert res["winner"] == "player"
+
+    def test_process_turn_invalid_amount(self):
+        res = nim_process_turn([3, 4, 5], 0, 10, "random", [], "player")
+        assert "error" in res
+
+    def test_process_turn_invalid_pile(self):
+        res = nim_process_turn([3, 4, 5], 7, 1, "random", [], "player")
+        assert "error" in res
+
+    def test_ai_perfect_from_winning_position(self):
+        """Perfekte KI macht aus Gewinnposition immer Nim-Summe = 0."""
+        piles = [3, 4, 5]
+        idx, amount = nim_ai_move("perfect", piles)
+        new = nim_apply_move(piles, idx, amount)
+        xor = 0
+        for p in new:
+            xor ^= p
+        assert xor == 0
+
+    def test_greedy_ai_clears_largest_pile(self):
+        idx, amount = nim_ai_move("greedy", [2, 7, 3])
+        assert idx == 1 and amount == 7
+
+    def test_cautious_ai_takes_one(self):
+        idx, amount = nim_ai_move("cautious", [2, 7, 3])
+        assert amount == 1
+
+    def test_final_result_counts_wins(self):
+        history = [
+            {"winner": "player", "moves": []},
+            {"winner": "player", "moves": []},
+            {"winner": "ai", "moves": []},
+            {"winner": "player", "moves": []},
+            {"winner": "ai", "moves": []},
+        ]
+        result = nim_final_result(history)
+        assert result["player_wins"] == 3
+        assert result["ai_wins"] == 2
+        assert result["result"] == "win"
+
+    def test_final_result_loss(self):
+        history = [{"winner": "ai", "moves": []} for _ in range(5)]
+        result = nim_final_result(history)
+        assert result["result"] == "loss"
