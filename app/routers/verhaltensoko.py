@@ -53,6 +53,13 @@ THEMEN = [
         "url": "/raetsel/goodharts-gesetz",
         "farbe": "sky",
     },
+    {
+        "titel": "Erinnerung & Rückblick",
+        "icon": "🎢",
+        "beschreibung": "Peak-End-Regel, Rückschaufehler, IKEA- und Endowment-Effekt – wie Gedächtnis und Besitz Werte verzerren.",
+        "url": "/raetsel/peak-end-regel",
+        "farbe": "pink",
+    },
 ]
 
 
