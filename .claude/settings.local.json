@@ -111,7 +111,11 @@
       "Bash(python -c \"from app.routers.raetsel import router; print\\('raetsel router OK'\\)\")",
       "Bash(python -c \"from app.main import app; print\\('main app OK'\\)\")",
       "Bash(git add *)",
-      "Bash(git commit -m ' *)"
+      "Bash(git commit -m ' *)",
+      "Bash(python -c \"import json; data = json.load\\(open\\('data/lektionen.json', encoding='utf-8'\\)\\); last = data[-1]; print\\(last['slug'], '|', last['category'], '|', last['order_index']\\)\")",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('app/routers/raetsel.py', encoding='utf-8'\\).read\\(\\)\\); print\\('OK'\\)\")",
+      "Bash(python -m venv venv)",
+      "Bash(venv/Scripts/pip install *)"
     ]
   }
 }

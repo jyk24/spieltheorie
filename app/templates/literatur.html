@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}Literatur – Bücher zu Verhandlung, Spieltheorie & Persönlichkeit – VerhandlungsTrainer{% endblock %}
+{% block meta_description %}<meta name="description" content="Kernerkenntnisse aus 9 wichtigen Büchern – von Adam Grants Geben und Nehmen über Kahneman bis Atomic Habits. Kompakt erklärt, direkt anwendbar.">{% endblock %}
+{% block og_title %}Literatur – VerhandlungsTrainer{% endblock %}
+{% block og_description %}Die wichtigsten Bücher zu Verhandlung, Spieltheorie, Verhaltensökonomie und Persönlichkeitsentwicklung – Kernerkenntnisse kompakt erklärt.{% endblock %}
+{% block content %}
+
+<div class="max-w-5xl mx-auto">
+
+  <!-- Hero -->
+  <div class="mb-8">
+    <div class="flex items-start gap-4 mb-3">
+      <div class="text-5xl">📚</div>
+      <div>
+        <h1 class="text-3xl font-extrabold text-slate-800">Literaturverzeichnis</h1>
+        <p class="text-slate-500 mt-1 max-w-2xl">Die wichtigsten Bücher zu Verhandlung, Spieltheorie, Verhaltensökonomie und Persönlichkeitsentwicklung – Kernerkenntnisse kompakt erklärt und direkt anwendbar.</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-2 mt-4">
+      <span class="text-xs bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full font-medium">🤝 Soziale Intelligenz</span>
+      <span class="text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-medium">🧠 Entscheidung</span>
+      <span class="text-xs bg-green-100 text-green-700 px-3 py-1 rounded-full font-medium">🌱 Persönlichkeit</span>
+      <span class="text-xs bg-amber-100 text-amber-700 px-3 py-1 rounded-full font-medium">🤝 Verhandlung</span>
+      <span class="text-xs bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full font-medium">♟️ Spieltheorie</span>
+      <span class="text-xs bg-slate-100 text-slate-600 px-3 py-1 rounded-full font-medium">{{ buecher | length }} Bücher</span>
+    </div>
+  </div>
+
+  <!-- Kategorie-Filter -->
+  <div class="flex flex-wrap gap-2 mb-6" id="kat-filter">
+    <button class="kat-btn active px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-slate-800 text-white" data-kat="">Alle ({{ buecher | length }})</button>
+    {% for kat in kategorien %}
+    {% set count = buecher | selectattr("kategorie", "equalto", kat) | list | length %}
+    <button class="kat-btn px-4 py-1.5 rounded-full text-sm font-medium transition-colors bg-white border border-slate-200 text-slate-600 hover:border-slate-400 hover:text-slate-800" data-kat="{{ kat }}">{{ kat }} ({{ count }})</button>
+    {% endfor %}
+  </div>
+
+  <!-- Bücher-Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12" id="buch-grid">
+    {% for buch in buecher %}
+    {% set farbe_map = {
+      'emerald': 'border-emerald-200 hover:border-emerald-300',
+      'blue': 'border-blue-200 hover:border-blue-300',
+      'green': 'border-green-200 hover:border-green-300',
+      'orange': 'border-orange-200 hover:border-orange-300',
+      'violet': 'border-violet-200 hover:border-violet-300',
+      'amber': 'border-amber-200 hover:border-amber-300',
+      'red': 'border-red-200 hover:border-red-300',
+      'indigo': 'border-indigo-200 hover:border-indigo-300',
+      'teal': 'border-teal-200 hover:border-teal-300'
+    } %}
+    {% set badge_map = {
+      'emerald': 'bg-emerald-50 text-emerald-700',
+      'blue': 'bg-blue-50 text-blue-700',
+      'green': 'bg-green-50 text-green-700',
+      'orange': 'bg-orange-50 text-orange-700',
+      'violet': 'bg-violet-50 text-violet-700',
+      'amber': 'bg-amber-50 text-amber-700',
+      'red': 'bg-red-50 text-red-700',
+      'indigo': 'bg-indigo-50 text-indigo-700',
+      'teal': 'bg-teal-50 text-teal-700'
+    } %}
+    {% set kat_map = {
+      'emerald': 'text-emerald-600',
+      'blue': 'text-blue-600',
+      'green': 'text-green-600',
+      'orange': 'text-orange-600',
+      'violet': 'text-violet-600',
+      'amber': 'text-amber-600',
+      'red': 'text-red-600',
+      'indigo': 'text-indigo-600',
+      'teal': 'text-teal-600'
+    } %}
+    <a href="/literatur/{{ buch.id }}"
+       class="buch-card bg-white border border-slate-200 {{ farbe_map[buch.farbe] }} rounded-2xl p-5 hover:shadow-md transition-all group flex flex-col"
+       data-kat="{{ buch.kategorie }}">
+      <div class="flex items-start gap-3 mb-3">
+        <span class="text-3xl shrink-0">{{ buch.icon }}</span>
+        <div class="flex-1 min-w-0">
+          <div class="text-xs {{ kat_map[buch.farbe] }} font-medium mb-0.5">{{ buch.kategorie }} · {{ buch.jahr }}</div>
+          <div class="font-bold text-slate-800 text-sm leading-snug group-hover:text-slate-600 transition-colors">{{ buch.titel_de }}</div>
+          <div class="text-xs text-slate-400 mt-0.5 italic">»{{ buch.titel_original }}«</div>
+          <div class="text-xs text-slate-500 mt-0.5 font-medium">{{ buch.autor }}</div>
+        </div>
+      </div>
+      <p class="text-xs text-slate-500 leading-relaxed line-clamp-3 flex-1">{{ buch.kurzfassung }}</p>
+      <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
+        <span class="text-xs text-slate-400 italic truncate pr-2">{{ buch.kernkonzept }}</span>
+        <span class="text-xs {{ badge_map[buch.farbe] }} px-2 py-0.5 rounded-full shrink-0">{{ buch.schluessel_erkenntnisse | length }} Erkenntnisse</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  <!-- Bottom CTA -->
+  <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center">
+    <p class="font-bold text-slate-800 mb-1">Mehr entdecken</p>
+    <p class="text-sm text-slate-500 mb-4">TED Talks, Spieltheorie und Verhaltensökonomie – weitere Themenbereiche.</p>
+    <div class="flex gap-3 justify-center flex-wrap">
+      <a href="/ted" class="inline-block bg-red-600 text-white font-bold px-5 py-2.5 rounded-xl hover:bg-red-700 transition-colors text-sm">🎤 TED Insights</a>
+      <a href="/spieltheorie" class="inline-block bg-indigo-600 text-white font-bold px-5 py-2.5 rounded-xl hover:bg-indigo-700 transition-colors text-sm">♟️ Spieltheorie</a>
+      <a href="/verhaltensoko" class="inline-block border border-slate-300 text-slate-600 font-medium px-5 py-2.5 rounded-xl hover:bg-slate-100 transition-colors text-sm">🧭 Verhaltensökonomie</a>
+      <a href="/soziales" class="inline-block border border-slate-300 text-slate-600 font-medium px-5 py-2.5 rounded-xl hover:bg-slate-100 transition-colors text-sm">💬 Soziale Intelligenz</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  var btns = document.querySelectorAll('.kat-btn');
+  var cards = document.querySelectorAll('.buch-card');
+
+  function activateKat(kat) {
+    btns.forEach(function(b) {
+      var isActive = b.dataset.kat === kat;
+      b.classList.toggle('bg-slate-800', isActive);
+      b.classList.toggle('text-white', isActive);
+      b.classList.toggle('bg-white', !isActive);
+      b.classList.toggle('border', !isActive);
+      b.classList.toggle('border-slate-200', !isActive);
+      b.classList.toggle('text-slate-600', !isActive);
+    });
+    cards.forEach(function(card) {
+      card.classList.toggle('hidden', !(!kat || card.dataset.kat === kat));
+    });
+  }
+
+  btns.forEach(function(btn) {
+    btn.addEventListener('click', function() { activateKat(btn.dataset.kat); });
+  });
+
+  var urlKat = new URLSearchParams(location.search).get('kat') || '';
+  if (urlKat) activateKat(urlKat);
+})();
+</script>
+
+{% endblock %}

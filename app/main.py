@@ -15,7 +15,7 @@ from .routers import (
     dashboard, lektionen, spiele, fortschritt, raetsel, grundlagen,
     spielpfad, konzepte, lernpfade, skills, redesign, gedaechtnis,
     spieltheorie_hub, denkraetsel, soziales, glossar, ted, tagesraetsel,
-    verhaltensoko,
+    verhaltensoko, literatur,
 )
 
 # ── AUTH-AKTIVIERUNG: diese Zeile einkommentieren ─────────────────────────────
@@ -85,12 +85,13 @@ app.include_router(glossar.router)
 app.include_router(ted.router)
 app.include_router(tagesraetsel.router)
 app.include_router(verhaltensoko.router)
+app.include_router(literatur.router)
 
 
 BASE_URL = "https://imaginative-fulfillment-production.up.railway.app"
 
 _SITEMAP_URLS = [
-    "/", "/lernpfade", "/spieltheorie", "/denkraetsel", "/soziales", "/verhaltensoko", "/ted", "/ted/quiz", "/tagesraetsel",
+    "/", "/lernpfade", "/spieltheorie", "/denkraetsel", "/soziales", "/verhaltensoko", "/ted", "/ted/quiz", "/tagesraetsel", "/literatur",
     "/grundlagen", "/konzepte", "/spiele", "/raetsel",
     "/skills", "/gedaechtnis", "/fortschritt", "/glossar",
     "/gedaechtnis/theorie", "/gedaechtnis/wortfolge", "/gedaechtnis/zahlen",

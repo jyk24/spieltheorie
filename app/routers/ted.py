@@ -97,6 +97,7 @@ TED_TALKS = [
         "schluessel_erkenntnis": "Was wir erinnern, ist nicht was wir erlebt haben - der Peak und das Ende praegenunser Urteil.",
         "anwendung": "Verhandlungen sollten mit einem starken positiven Abschluss enden - das ist es, was die andere Seite im Gedaechtnis behalten wird.",
         "ted_url": "https://www.ted.com/talks/daniel_kahneman_the_riddle_of_experience_vs_memory",
+        "buch_link": {"url": "/literatur/thinking-fast-and-slow", "titel": "Schnelles Denken, Langsames Denken", "autor": "Daniel Kahneman"},
         "verwandte_raetsel": ["kognitive-dissonanz", "dunning-kruger", "framing"],
         "quiz": [
             {
@@ -383,6 +384,7 @@ TED_TALKS = [
         "schluessel_erkenntnis": "Wer glaubt, dass Faehigkeiten wachsen koennen, lernt schneller, haelt laenger durch und erreicht mehr.",
         "anwendung": "In Feedbackgespraechen: Lobe den Prozess (Einsatz, Strategie, Ausdauer), nicht die Person oder angeborene Faehigkeiten.",
         "ted_url": "https://www.ted.com/talks/carol_dweck_the_power_of_believing_that_you_can_improve",
+        "buch_link": {"url": "/literatur/mindset", "titel": "Selbstbild – Wie unser Denken Erfolg bestimmt", "autor": "Carol S. Dweck"},
         "verwandte_raetsel": ["dunning-kruger", "konfirmationsfehler"],
         "quiz": [
             {
@@ -1165,6 +1167,7 @@ TED_TALKS = [
         "schluessel_erkenntnis": "Die schwierigste Verhandlung ist die mit dir selbst - wer sein inneres Ja kennt, verhandelt staerker.",
         "anwendung": "Vor jeder Verhandlung: Zum Balkon gehen (innehalten, Distanz gewinnen) und das eigene Warum klaeren - nicht nur das Was.",
         "ted_url": "https://www.ted.com/talks/william_ury_the_walk_from_no_to_yes",
+        "buch_link": {"url": "/literatur/harvard-konzept", "titel": "Das Harvard-Konzept", "autor": "Roger Fisher & William Ury"},
         "verwandte_raetsel": ["batna"],
         "quiz": [
             {
@@ -1308,6 +1311,7 @@ TED_TALKS = [
         "schluessel_erkenntnis": "Talent multipliziert mit Anstrengung ergibt Faehigkeit – Faehigkeit multipliziert mit Anstrengung ergibt Erfolg. Anstrengung zaehlt doppelt.",
         "anwendung": "In Teams und Fuehrung: Nicht nach Talenten suchen, sondern nach Ausdauer und Leidenschaft. Grit ist trainierbar – durch Growth Mindset, Sinn und Uebung.",
         "ted_url": "https://www.ted.com/talks/angela_lee_duckworth_grit_the_power_of_passion_and_perseverance",
+        "buch_link": {"url": "/literatur/grit", "titel": "Grit – Die neue Formel zum Erfolg", "autor": "Angela Duckworth"},
         "verwandte_raetsel": ["marshmallow-test", "planungsfehlschluss", "dunning-kruger"],
         "quiz": [
             {

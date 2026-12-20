@@ -44,12 +44,19 @@
     </div>
   </div>
 
-  <!-- TED link -->
-  <div class="mb-6">
+  <!-- TED link + Buch-Link -->
+  <div class="mb-6 flex flex-wrap items-center gap-3">
     <a href="{{ talk.ted_url }}" target="_blank" rel="noopener noreferrer"
        class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition-colors">
       <span>▶</span> Talk auf TED.com ansehen
     </a>
+    {% if talk.buch_link %}
+    <a href="{{ talk.buch_link.url }}"
+       class="inline-flex items-center gap-2 bg-white border border-slate-200 hover:border-amber-300 hover:bg-amber-50 text-slate-700 hover:text-amber-800 font-medium px-5 py-2.5 rounded-xl text-sm transition-colors">
+      <span>📚</span>
+      <span>Buch zum Talk: <strong>{{ talk.buch_link.titel }}</strong></span>
+    </a>
+    {% endif %}
   </div>
 
   <!-- Inline Quiz -->
